@@ -117,8 +117,14 @@ ADDRESS_OPTIONS = {
 # 26/TRNC-006 - Trancista (CRE BOM JARDIM) — início 16/11/2026, encerramento 20/11/2026
 # Turma removida em 06/11/2026:
 # 26/DSBR-013 - Designer de Sobrancelhas (REGIONAL VIII - CAOF) — início 09/11/2026, encerramento 13/11/2026
+# Turmas adicionadas em 12/11/2026:
+# 26/COST-005 - Costura (REGIONAL VIII - CUCA JOSÉ WALTER) — início 17/11/2026, encerramento 04/12/2026
+# 26/COST-006 - Costura (REGIONAL V - SECRETARIA EXECUTIVA) — início 17/11/2026, encerramento 04/12/2026
+# 26/COST-007 - Costura (REGIONAL XI - CUCA PICI) — início 17/11/2026, encerramento 04/12/2026
 TURMA_OPTIONS = [
-    # Nenhuma turma ativa no momento. Nova(s) turma(s) prevista(s) para a semana de 09/11/2026.
+    {"id": "2401", "turma_codigo": "26/COST-005", "curso_id": "12", "local_id": "24", "dias_aula": "Terça a Sexta", "horario": "08h às 12h", "data_inicio": "17/11/2026", "encerramento": "04/12/2026", "endereco_id": "24"},
+    {"id": "2501", "turma_codigo": "26/COST-006", "curso_id": "12", "local_id": "25", "dias_aula": "Terça a Sexta", "horario": "08h às 12h", "data_inicio": "17/11/2026", "encerramento": "04/12/2026", "endereco_id": "25"},
+    {"id": "2601", "turma_codigo": "26/COST-007", "curso_id": "12", "local_id": "26", "dias_aula": "Terça a Sexta", "horario": "13h às 17h", "data_inicio": "17/11/2026", "encerramento": "04/12/2026", "endereco_id": "26"},
 ]
 COMO_CONHECEU_OPCOES = ["Facebook", "Instagram", "Whatsapp", "Outros"]
 def build_course_options():
@@ -149,6 +155,9 @@ LOCAL_OPTIONS_BY_ID  = {opt["id"]: opt for opt in LOCAL_OPTIONS}
 # Somente locais que ainda possuem pelo menos uma turma ativa aparecem no select
 _LOCAIS_COM_TURMA    = {t["local_id"] for t in TURMA_OPTIONS}
 ACTIVE_LOCAL_OPTIONS = [opt for opt in LOCAL_OPTIONS if opt["id"] in _LOCAIS_COM_TURMA]
+# Somente cursos com turma ativa aparecem no hero
+_CURSOS_ATIVOS_IDS   = {t["curso_id"] for t in TURMA_OPTIONS}
+ACTIVE_COURSE_CATALOG = [c for c in COURSE_CATALOG if c["id"] in _CURSOS_ATIVOS_IDS]
 COURSE_INFO          = COURSE_OPTIONS[0] if COURSE_OPTIONS else None
 def build_whatsapp_share_url(home_url):
     message = ("Acabei de me inscrever em uma oportunidade de qualificacao profissional. Confira aqui: " + home_url)
@@ -354,9 +363,13 @@ TEMPLATE_WIZARD = r"""
                         <h1 class="hero-title">INVISTA EM VOC&#202;. CONSTRUA SEU FUTURO.</h1>
                         <p class="hero-subtitle">Descubra novas possibilidades, adquira conhecimentos pr&#225;ticos e d&#234; o primeiro passo para transformar sua vida profissional.</p>
                         <div class="hero-highlights">
-                            <div class="aviso-banner">
-                                <span class="aviso-icon">&#128276;</span>
-                                <span>Nova(s) turma(s) chegando na pr&#243;xima segunda-feira, <strong>09/11/2026</strong>! Fique de olho e garanta sua vaga.</span>
+                            <div class="hero-highlight">
+                                <strong>CURSOS DISPON&#205;VEIS</strong>
+                                <div class="cursos-lista">
+                                    {% for c in active_course_catalog %}
+                                    <span class="curso-tag">{{ c.nome }}</span>
+                                    {% endfor %}
+                                </div>
                             </div>
                             <div class="hero-highlight">
                                 <strong>BENEF&#205;CIOS</strong>
@@ -738,8 +751,9 @@ def render_wizard(form_data=None, errors=None, current_step="index"):
         TEMPLATE_WIZARD,
         course_info          = selected_option,
         local_options        = ACTIVE_LOCAL_OPTIONS,
-        course_catalog       = COURSE_CATALOG,
-        course_options       = COURSE_OPTIONS,
+        course_catalog        = COURSE_CATALOG,
+        active_course_catalog = ACTIVE_COURSE_CATALOG,
+        course_options        = COURSE_OPTIONS,
         como_conheceu_opcoes = COMO_CONHECEU_OPCOES,
         current_step         = current_step,
         errors               = errors or {},
