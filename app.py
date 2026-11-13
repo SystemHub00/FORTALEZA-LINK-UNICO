@@ -121,11 +121,12 @@ ADDRESS_OPTIONS = {
 # 26/COST-005 - Costura (REGIONAL VIII - CUCA JOSÉ WALTER) — início 17/11/2026, encerramento 04/12/2026
 # 26/COST-006 - Costura (REGIONAL V - SECRETARIA EXECUTIVA) — início 17/11/2026, encerramento 04/12/2026
 # 26/COST-007 - Costura (REGIONAL XI - CUCA PICI) — início 17/11/2026, encerramento 04/12/2026
-TURMA_OPTIONS = [
-    {"id": "2401", "turma_codigo": "26/COST-005", "curso_id": "12", "local_id": "24", "dias_aula": "Terça a Sexta", "horario": "08h às 12h", "data_inicio": "17/11/2026", "encerramento": "04/12/2026", "endereco_id": "24"},
-    {"id": "2501", "turma_codigo": "26/COST-006", "curso_id": "12", "local_id": "25", "dias_aula": "Terça a Sexta", "horario": "08h às 12h", "data_inicio": "17/11/2026", "encerramento": "04/12/2026", "endereco_id": "25"},
-    {"id": "2601", "turma_codigo": "26/COST-007", "curso_id": "12", "local_id": "26", "dias_aula": "Terça a Sexta", "horario": "13h às 17h", "data_inicio": "17/11/2026", "encerramento": "04/12/2026", "endereco_id": "26"},
-]
+# Turmas removidas em 13/11/2026 (encerradas):
+# 26/COST-005 - Costura (REGIONAL VIII - CUCA JOSÉ WALTER)
+# 26/COST-006 - Costura (REGIONAL V - SECRETARIA EXECUTIVA)
+# 26/COST-007 - Costura (REGIONAL XI - CUCA PICI)
+# Novas turmas serão adicionadas em breve.
+TURMA_OPTIONS = []
 COMO_CONHECEU_OPCOES = ["Facebook", "Instagram", "Whatsapp", "Outros"]
 def build_course_options():
     local_by_id  = {opt["id"]: opt for opt in LOCAL_OPTIONS}
@@ -363,13 +364,9 @@ TEMPLATE_WIZARD = r"""
                         <h1 class="hero-title">INVISTA EM VOC&#202;. CONSTRUA SEU FUTURO.</h1>
                         <p class="hero-subtitle">Descubra novas possibilidades, adquira conhecimentos pr&#225;ticos e d&#234; o primeiro passo para transformar sua vida profissional.</p>
                         <div class="hero-highlights">
-                            <div class="hero-highlight">
-                                <strong>CURSOS DISPON&#205;VEIS</strong>
-                                <div class="cursos-lista">
-                                    {% for c in active_course_catalog %}
-                                    <span class="curso-tag">{{ c.nome }}</span>
-                                    {% endfor %}
-                                </div>
+                            <div class="aviso-banner">
+                                <span class="aviso-icon">&#128338;</span>
+                                <span>Novas turmas em breve! Fique atento às nossas redes sociais para acompanhar as novidades e garantir sua vaga.</span>
                             </div>
                             <div class="hero-highlight">
                                 <strong>BENEF&#205;CIOS</strong>
