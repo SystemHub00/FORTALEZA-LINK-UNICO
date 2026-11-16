@@ -45,6 +45,8 @@ LOCAL_OPTIONS = [
     {"id": "29", "nome": "SINE MUNICIPAL PARQUELÂNDIA"},
     {"id": "30", "nome": "SINE MUNICIPAL ALDEOTA"},
     {"id": "31", "nome": "SINE MUNICIPAL SIQUEIRA"},
+    {"id": "32", "nome": "SINE MUNICIPAL MARAPONGA"},
+    {"id": "33", "nome": "SINE MUNICIPAL PANAMERICANO"},
 ]
 COURSE_CATALOG = [
     {"id": "1",  "nome": "INTELIGÊNCIA ARTIFICIAL"},
@@ -61,6 +63,7 @@ COURSE_CATALOG = [
     {"id": "12", "nome": "COSTURA"},
     {"id": "13", "nome": "ASSISTENTE DE LOGÍSTICA"},
     {"id": "14", "nome": "MONITOR LAZER E RECREAÇÃO"},
+    {"id": "15", "nome": "PEDICURE"},
 ]
 ADDRESS_OPTIONS = {
     "5":  "📍Rua Costa Freire, nº 2238, bairro Parangaba - Fortaleza, CE - CEP.: 60.730-255",
@@ -79,9 +82,12 @@ ADDRESS_OPTIONS = {
     "25": "📍Avenida Oscar Araripe, nº 1030, bairro Bom Jardim - Fortaleza, CE - CEP.: 60.543-452",
     "26": "📍Rua Coronel Matos Dourados, nº 1499, bairro Planalto Pici - Fortaleza, CE - CEP.: 60.360-561",
     "27": "📍Rua H, nº 61, bairro Parque Dois Irmãos - Fortaleza, CE - CEP.: 60810-670",
+    "28": "📍Avenida Oscar Araripe, nº 1030, bairro Bom Jardim - Fortaleza, CE - CEP.: 60543-452",
     "29": "📍Rua Dom Lino, nº 546, bairro Parquelândia - Fortaleza, CE - CEP.: 60.450-285",
     "30": "📍Avenida Santos Dumont, nº 2500, bairro Aldeota - Fortaleza, CE - CEP.: 60.150-161",
     "31": "📍Avenida Augusto dos Anjos, nº 2466, bairro Bonsucesso (prédio da antiga Regional) - Fortaleza, CE - CEP.: 60542-164",
+    "32": "📍Rua Francisco Glicério, nº 290, bairro Maraponga - Fortaleza, CE - CEP.: 60040-531",
+    "33": "📍Rua Rio Grande do Sul, nº 860, bairro Panamericano - Fortaleza, CE - CEP.: 60440-131",
 }
 # Turmas finalizadas removidas em 06/10/2026:
 # 26/INAT-004, 26/MARK-006, 26/RECP-001, 26/SOMD-008, 26/MNCR-010
@@ -125,8 +131,45 @@ ADDRESS_OPTIONS = {
 # 26/COST-005 - Costura (REGIONAL VIII - CUCA JOSÉ WALTER)
 # 26/COST-006 - Costura (REGIONAL V - SECRETARIA EXECUTIVA)
 # 26/COST-007 - Costura (REGIONAL XI - CUCA PICI)
-# Novas turmas serão adicionadas em breve.
-TURMA_OPTIONS = []
+# Turmas adicionadas em 16/11/2026:
+TURMA_OPTIONS = [
+    # OPÇÃO 1 — PEDICURE
+    {"id": "1", "curso_id": "15", "local_id": "28", "turma_codigo": "26/PEDI-004",
+     "dias_aula": "Segunda a Sexta", "horario": "13h até 17h", "vagas": 20,
+     "data_inicio": "30/11/2026", "encerramento": "04/12/2026", "endereco_id": "28"},
+    # OPÇÃO 2 — DESIGNER DE SOBRANCELHAS
+    {"id": "2", "curso_id": "11", "local_id": "29", "turma_codigo": "26/DSBR-014",
+     "dias_aula": "Terça e Quinta", "horario": "13h30 até 16h30", "vagas": 30,
+     "data_inicio": "30/11/2026", "encerramento": "04/12/2026", "endereco_id": "29"},
+    # OPÇÃO 3 — EXTENSÃO DE CÍLIOS
+    {"id": "3", "curso_id": "7", "local_id": "30", "turma_codigo": "26/EXTC-007",
+     "dias_aula": "Segunda a Sexta", "horario": "13h30 até 16h30", "vagas": 30,
+     "data_inicio": "07/12/2026", "encerramento": "11/12/2026", "endereco_id": "30"},
+    # OPÇÃO 4 — INTELIGÊNCIA ARTIFICIAL
+    {"id": "4", "curso_id": "1", "local_id": "32", "turma_codigo": "26/INAT-009",
+     "dias_aula": "Terça e Quinta", "horario": "13h30 até 16h30", "vagas": 30,
+     "data_inicio": "01/12/2026", "encerramento": "15/12/2026", "endereco_id": "32"},
+    # OPÇÃO 5 — MARKETING DIGITAL
+    {"id": "5", "curso_id": "2", "local_id": "33", "turma_codigo": "26/MARK-011",
+     "dias_aula": "Terça e Quinta", "horario": "13h até 17h", "vagas": 30,
+     "data_inicio": "01/12/2026", "encerramento": "15/12/2026", "endereco_id": "33"},
+    # OPÇÃO 6 — ASSISTENTE DE LOGÍSTICA
+    {"id": "6", "curso_id": "13", "local_id": "33", "turma_codigo": "26/ASLO-002",
+     "dias_aula": "Terça e Quinta", "horario": "09h até 12h", "vagas": 30,
+     "data_inicio": "01/12/2026", "encerramento": "15/12/2026", "endereco_id": "33"},
+    # OPÇÃO 7 — SOCIAL MEDIA
+    {"id": "7", "curso_id": "8", "local_id": "32", "turma_codigo": "26/SOMD-011",
+     "dias_aula": "Terça e Quinta", "horario": "09h até 12h", "vagas": 30,
+     "data_inicio": "01/12/2026", "encerramento": "15/12/2026", "endereco_id": "32"},
+    # OPÇÃO 8 — DESIGNER DE UNHAS
+    {"id": "8", "curso_id": "4", "local_id": "28", "turma_codigo": "26/DSUN-008",
+     "dias_aula": "Segunda a Sexta", "horario": "13h até 17h", "vagas": 30,
+     "data_inicio": "07/12/2026", "encerramento": "11/12/2026", "endereco_id": "28"},
+    # OPÇÃO 9 — DESIGNER DE SOBRANCELHAS
+    {"id": "9", "curso_id": "11", "local_id": "28", "turma_codigo": "26/DSBR-015",
+     "dias_aula": "Segunda a Sexta", "horario": "13h até 17h", "vagas": 30,
+     "data_inicio": "14/12/2026", "encerramento": "18/12/2026", "endereco_id": "28"},
+]
 COMO_CONHECEU_OPCOES = ["Facebook", "Instagram", "Whatsapp", "Outros"]
 def build_course_options():
     local_by_id  = {opt["id"]: opt for opt in LOCAL_OPTIONS}
@@ -364,10 +407,6 @@ TEMPLATE_WIZARD = r"""
                         <h1 class="hero-title">INVISTA EM VOC&#202;. CONSTRUA SEU FUTURO.</h1>
                         <p class="hero-subtitle">Descubra novas possibilidades, adquira conhecimentos pr&#225;ticos e d&#234; o primeiro passo para transformar sua vida profissional.</p>
                         <div class="hero-highlights">
-                            <div class="aviso-banner">
-                                <span class="aviso-icon">&#128338;</span>
-                                <span>Novas turmas em breve! Fique atento às nossas redes sociais para acompanhar as novidades e garantir sua vaga.</span>
-                            </div>
                             <div class="hero-highlight">
                                 <strong>BENEF&#205;CIOS</strong>
                                 <div class="benefits-slider" data-benefits-slider>
