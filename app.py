@@ -47,6 +47,9 @@ LOCAL_OPTIONS = [
     {"id": "31", "nome": "SINE MUNICIPAL SIQUEIRA"},
     {"id": "32", "nome": "SINE MUNICIPAL MARAPONGA"},
     {"id": "33", "nome": "SINE MUNICIPAL PANAMERICANO"},
+    {"id": "34", "nome": "ATELIÊ CONJUNTO CEARÁ"},
+    {"id": "35", "nome": "ATELIÊ CONJUNTO PALMEIRAS"},
+    {"id": "36", "nome": "ATELIÊ BARRA DO CEARÁ"},
 ]
 COURSE_CATALOG = [
     {"id": "1",  "nome": "INTELIGÊNCIA ARTIFICIAL"},
@@ -88,6 +91,9 @@ ADDRESS_OPTIONS = {
     "31": "📍Avenida Augusto dos Anjos, nº 2466, bairro Bonsucesso (prédio da antiga Regional) - Fortaleza, CE - CEP.: 60542-164",
     "32": "📍Rua Francisco Glicério, nº 290, bairro Maraponga - Fortaleza, CE - CEP.: 60040-531",
     "33": "📍Rua Rio Grande do Sul, nº 860, bairro Panamericano - Fortaleza, CE - CEP.: 60440-131",
+    "34": "📍Avenida Alanis Maria Laurindo de Oliveira, nº 461, bairro Conjunto Ceará - Fortaleza, CE - CEP.: 60533-603",
+    "35": "📍Avenida Castelo de Castro, nº 2842, bairro Conjunto Palmeiras - Fortaleza, CE - CEP.: 60870-066",
+    "36": "📍Avenida Presidente Castelo Branco, nº 6417, bairro Barra do Ceará - Fortaleza, CE - CEP.: 60334-105",
 }
 # Turmas finalizadas removidas em 06/10/2026:
 # 26/INAT-004, 26/MARK-006, 26/RECP-001, 26/SOMD-008, 26/MNCR-010
@@ -169,6 +175,35 @@ TURMA_OPTIONS = [
     {"id": "9", "curso_id": "11", "local_id": "28", "turma_codigo": "26/DSBR-015",
      "dias_aula": "Segunda a Sexta", "horario": "13h até 17h", "vagas": 30,
      "data_inicio": "14/12/2026", "encerramento": "18/12/2026", "endereco_id": "28"},
+    # ── Turmas adicionadas em 17/11/2026 ──
+    # OPÇÃO 10 — AUXILIAR ADMINISTRATIVO
+    {"id": "10", "curso_id": "10", "local_id": "29", "turma_codigo": "26/ADMN-007",
+     "dias_aula": "Terça e Quinta", "horario": "09h até 12h", "vagas": 30,
+     "data_inicio": "17/11/2026", "encerramento": "01/12/2026", "endereco_id": "29"},
+    # OPÇÃO 11 — MANICURE
+    {"id": "11", "curso_id": "6", "local_id": "29", "turma_codigo": "26/MNCR-012",
+     "dias_aula": "Terça e Quinta", "horario": "13h até 17h", "vagas": 30,
+     "data_inicio": "16/11/2026", "encerramento": "20/11/2026", "endereco_id": "29"},
+    # OPÇÃO 12 — ASSISTENTE DE LOGÍSTICA (ficha veio com início 17/01/2026; usado 17/11/2026)
+    {"id": "12", "curso_id": "13", "local_id": "30", "turma_codigo": "26/ASLO-001",
+     "dias_aula": "Terça e Quinta", "horario": "13h30 até 16h30", "vagas": 30,
+     "data_inicio": "17/11/2026", "encerramento": "01/12/2026", "endereco_id": "30"},
+    # OPÇÃO 13 — MONITOR LAZER E RECREAÇÃO
+    {"id": "13", "curso_id": "14", "local_id": "31", "turma_codigo": "26/MLRE-001",
+     "dias_aula": "Terça e Quinta", "horario": "13h30 até 16h30", "vagas": 30,
+     "data_inicio": "17/11/2026", "encerramento": "01/12/2026", "endereco_id": "31"},
+    # OPÇÃO 14 — COSTURA
+    {"id": "14", "curso_id": "12", "local_id": "34", "turma_codigo": "26/COST-008",
+     "dias_aula": "Segunda a Sexta", "horario": "08h até 12h", "vagas": 30,
+     "data_inicio": "03/12/2026", "encerramento": "18/12/2026", "endereco_id": "34"},
+    # OPÇÃO 15 — COSTURA
+    {"id": "15", "curso_id": "12", "local_id": "35", "turma_codigo": "26/COST-009",
+     "dias_aula": "Segunda a Sexta", "horario": "08h até 12h", "vagas": 30,
+     "data_inicio": "03/12/2026", "encerramento": "18/12/2026", "endereco_id": "35"},
+    # OPÇÃO 16 — COSTURA
+    {"id": "16", "curso_id": "12", "local_id": "36", "turma_codigo": "26/COST-010",
+     "dias_aula": "Terça a Sexta", "horario": "08h até 12h", "vagas": 30,
+     "data_inicio": "01/12/2026", "encerramento": "18/12/2026", "endereco_id": "36"},
 ]
 COMO_CONHECEU_OPCOES = ["Facebook", "Instagram", "Whatsapp", "Outros"]
 def build_course_options():
