@@ -407,6 +407,14 @@ TEMPLATE_WIZARD = r"""
                         <h1 class="hero-title">INVISTA EM VOC&#202;. CONSTRUA SEU FUTURO.</h1>
                         <p class="hero-subtitle">Descubra novas possibilidades, adquira conhecimentos pr&#225;ticos e d&#234; o primeiro passo para transformar sua vida profissional.</p>
                         <div class="hero-highlights">
+                            {% if active_course_catalog %}
+                            <div class="hero-highlight">
+                                <strong>CURSOS DISPON&#205;VEIS</strong>
+                                <div class="cursos-lista">
+                                    {% for c in active_course_catalog %}<span class="curso-tag">{{ c.nome }}</span>{% endfor %}
+                                </div>
+                            </div>
+                            {% endif %}
                             <div class="hero-highlight">
                                 <strong>BENEF&#205;CIOS</strong>
                                 <div class="benefits-slider" data-benefits-slider>
