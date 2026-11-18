@@ -1,8 +1,11 @@
 import os
 import re
 import traceback
+import json
+import time
 import uuid
-from datetime import datetime
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timezone
 from urllib.parse import quote
 import requests
 from flask import Flask, redirect, render_template_string, request, session, url_for
@@ -863,12 +866,9 @@ def inscricao_unica():
         form_data["horario"], form_data["data_inicio"], form_data["encerramento"],
         form_data["endereco_curso"], form_data["como_conheceu"],
     ]
-    try: append_to_sheet(dados)
-    except Exception as exc: print("Erro ao salvar na planilha:", exc); traceback.print_exc()
-    try:
-        response = send_registration_to_supabase(form_data)
-        print("Envio para Supabase concluido:", response.status_code)
-    except Exception as exc: print("Erro ao enviar para Supabase:", exc)
+    # Planilha e Supabase rodam em segundo plano: o aluno vê a confirmação na hora
+    # e o worker do gunicorn não é mais derrubado por timeout (SystemExit: 1).
+    BACKGROUND_EXECUTOR.submit(processar_inscricao_em_segundo_plano, dados, dict(form_data))
     return redirect(url_for("confirmacao"))
 @app.route("/curso",   methods=["GET","POST"])
 @app.route("/revisao", methods=["GET","POST"])
@@ -907,7 +907,7 @@ def send_registration_to_supabase(form_data):
         "dia_semana":     form_data.get("dias_aula",""),
         "dias_semana":    form_data.get("dias_aula",""),
         "data_inicio":    data_inicio,
-        "data_inscricao": datetime.utcnow().isoformat() + "Z",
+        "data_inscricao": datetime.now(timezone.utc).replace(tzinfo=None).isoformat() + "Z",
         "horario":        horario,
     }
     headers = {
@@ -917,10 +917,38 @@ def send_registration_to_supabase(form_data):
         "Authorization": f"Bearer {SUPABASE_API_KEY}",
         "api_key":       SUPABASE_API_KEY,
     }
-    response = requests.post(SUPABASE_FUNCTION_URL, headers=headers, json=payload, timeout=10)
+    # (conexão, leitura) — nunca fica pendurado esperando o Supabase
+    response = requests.post(SUPABASE_FUNCTION_URL, headers=headers, json=payload, timeout=(5, 15))
     if not response.ok:
         raise RuntimeError(f"Supabase retornou {response.status_code}: {response.text[:500]}")
     return response
+
+# ── Processamento em segundo plano (planilha + Supabase) ──
+BACKGROUND_EXECUTOR = ThreadPoolExecutor(max_workers=4, thread_name_prefix="inscricao")
+def _com_tentativas(nome, funcao, tentativas=3, espera=2):
+    for n in range(1, tentativas + 1):
+        try:
+            return funcao()
+        except Exception as exc:
+            print(f"[{nome}] tentativa {n}/{tentativas} falhou: {exc}", flush=True)
+            if n == tentativas:
+                raise
+            time.sleep(espera * n)
+def processar_inscricao_em_segundo_plano(dados, form_data):
+    protocolo = dados[0]
+    try:
+        _com_tentativas("Planilha", lambda: append_to_sheet(dados))
+        print(f"[Planilha] inscricao {protocolo} salva", flush=True)
+    except Exception:
+        traceback.print_exc()
+        # Linha completa no log do Render para recuperar a inscrição manualmente
+        print("INSCRICAO_NAO_SALVA_PLANILHA " + json.dumps(dados, ensure_ascii=False), flush=True)
+    try:
+        resp = _com_tentativas("Supabase", lambda: send_registration_to_supabase(form_data))
+        print(f"[Supabase] inscricao {protocolo} enviada: {resp.status_code}", flush=True)
+    except Exception:
+        traceback.print_exc()
+        print(f"INSCRICAO_NAO_ENVIADA_SUPABASE {protocolo}", flush=True)
 
 if __name__ == "__main__":
     port = int(os.environ.get("PORT", 5000))
