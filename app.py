@@ -349,6 +349,9 @@ TEMPLATE_WIZARD = r"""
         .wizard-panel[data-step="escolher"] .step-grid.step-grid--stacked{max-width:470px;}
         .wizard-panel[data-step="escolher"] .form-group,.wizard-panel[data-step="escolher"] .form-group.full{width:100%;max-width:100%;}
         .wizard-panel[data-step="escolher"] .input-with-action{width:100%;max-width:100%;}
+        /* Campos da etapa Escolher: todos com a mesma largura, altura e recuo */
+        #info-local-group,#info-dias-group,#info-horario-group,#info-inicio-group,#info-enc-group,#info-endereco-group,#curso-group,#turma-group{width:100%!important;max-width:100%!important;margin:0!important;padding:0!important;align-items:stretch!important;grid-column:1/-1!important;}
+        #local_id_select,#curso_id,#opcao_id_select,#local_display,#dias_aula,#horario,#data_inicio,#encerramento,#endereco_curso{display:block!important;width:100%!important;max-width:100%!important;min-width:0!important;margin:0!important;padding-left:10px!important;box-sizing:border-box!important;}
         select:disabled{background-color:#f5d0d0;cursor:not-allowed;opacity:0.7;}
         .form-group{display:flex;flex-direction:column;gap:4px;width:100%;align-self:start;align-items:center;text-align:center;}
         .form-group.full{grid-column:1/-1;}
@@ -511,10 +514,10 @@ TEMPLATE_WIZARD = r"""
                             <input type="hidden" id="curso"    name="curso"    value="{{ form_data.get('curso','') }}">
                             <input type="hidden" id="turma"    name="turma"    value="{{ form_data.get('turma','') }}">
                             <div class="form-group full" id="info-local-group" style="display:none;"><label for="local_display">LOCAL SELECIONADO</label><input type="text" id="local_display" class="readonly-field" readonly value="{{ form_data.get('local','') }}"></div>
-                            <div class="form-group" id="info-dias-group" style="display:none;"><label for="dias_aula">DIA DE AULA</label><input type="text" id="dias_aula" name="dias_aula" class="readonly-field" readonly value="{{ form_data.get('dias_aula','') }}"></div>
-                            <div class="form-group" id="info-horario-group" style="display:none;"><label for="horario">HOR&#193;RIO</label><input type="text" id="horario" name="horario" class="readonly-field" readonly value="{{ form_data.get('horario','') }}"></div>
-                            <div class="form-group" id="info-inicio-group" style="display:none;"><label for="data_inicio">DATA DE IN&#205;CIO</label><input type="text" id="data_inicio" name="data_inicio" class="readonly-field" readonly value="{{ form_data.get('data_inicio','') }}"></div>
-                            <div class="form-group" id="info-enc-group" style="display:none;"><label for="encerramento">ENCERRAMENTO</label><input type="text" id="encerramento" name="encerramento" class="readonly-field" readonly value="{{ form_data.get('encerramento','') }}"></div>
+                            <div class="form-group full" id="info-dias-group" style="display:none;"><label for="dias_aula">DIA DE AULA</label><input type="text" id="dias_aula" name="dias_aula" class="readonly-field" readonly value="{{ form_data.get('dias_aula','') }}"></div>
+                            <div class="form-group full" id="info-horario-group" style="display:none;"><label for="horario">HOR&#193;RIO</label><input type="text" id="horario" name="horario" class="readonly-field" readonly value="{{ form_data.get('horario','') }}"></div>
+                            <div class="form-group full" id="info-inicio-group" style="display:none;"><label for="data_inicio">DATA DE IN&#205;CIO</label><input type="text" id="data_inicio" name="data_inicio" class="readonly-field" readonly value="{{ form_data.get('data_inicio','') }}"></div>
+                            <div class="form-group full" id="info-enc-group" style="display:none;"><label for="encerramento">ENCERRAMENTO</label><input type="text" id="encerramento" name="encerramento" class="readonly-field" readonly value="{{ form_data.get('encerramento','') }}"></div>
                             <div class="form-group full" id="info-endereco-group" style="display:none;"><label for="endereco_curso">ENDERE&#199;O</label><div class="input-with-action"><input type="text" id="endereco_curso" name="endereco_curso" class="readonly-field" readonly value="{{ form_data.get('endereco_curso','') }}"><button type="button" class="icon-button" id="btn-copiar-endereco" title="Copiar endere&#231;o">COPIAR &#128203;</button></div></div>
                         </div>
                         <div class="panel-actions">
