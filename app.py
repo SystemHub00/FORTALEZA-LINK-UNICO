@@ -140,15 +140,22 @@ ADDRESS_OPTIONS = {
 # 26/COST-005 - Costura (REGIONAL VIII - CUCA JOSÉ WALTER)
 # 26/COST-006 - Costura (REGIONAL V - SECRETARIA EXECUTIVA)
 # 26/COST-007 - Costura (REGIONAL XI - CUCA PICI)
+# Turmas removidas em 19/11/2026:
+# 26/ADMN-007 - Auxiliar Administrativo (SINE MUNICIPAL PARQUELÂNDIA) — início 17/11/2026, encerramento 01/12/2026
+# 26/MNCR-012 - Manicure (SINE MUNICIPAL PARQUELÂNDIA) — início 16/11/2026, encerramento 20/11/2026
+# 26/ASLO-001 - Assistente de Logística (SINE MUNICIPAL ALDEOTA) — início 17/11/2026, encerramento 01/12/2026
+# 26/MLRE-001 - Monitor Lazer e Recreação (SINE MUNICIPAL SIQUEIRA) — início 17/11/2026, encerramento 01/12/2026
+# Turma atualizada em 19/11/2026:
+# 26/DSBR-014 - Designer de Sobrancelhas (SINE MUNICIPAL PARQUELÂNDIA) — dias de aula: "Terça e Quinta" -> "Segunda a Sexta"
 # Turmas adicionadas em 16/11/2026:
 TURMA_OPTIONS = [
     # OPÇÃO 1 — PEDICURE
     {"id": "1", "curso_id": "15", "local_id": "28", "turma_codigo": "26/PEDI-004",
      "dias_aula": "Segunda a Sexta", "horario": "13h até 17h", "vagas": 20,
      "data_inicio": "30/11/2026", "encerramento": "04/12/2026", "endereco_id": "28"},
-    # OPÇÃO 2 — DESIGNER DE SOBRANCELHAS
+    # OPÇÃO 2 — DESIGNER DE SOBRANCELHAS (dias alterados em 19/11/2026)
     {"id": "2", "curso_id": "11", "local_id": "29", "turma_codigo": "26/DSBR-014",
-     "dias_aula": "Terça e Quinta", "horario": "13h30 até 16h30", "vagas": 30,
+     "dias_aula": "Segunda a Sexta", "horario": "13h30 até 16h30", "vagas": 30,
      "data_inicio": "30/11/2026", "encerramento": "04/12/2026", "endereco_id": "29"},
     # OPÇÃO 3 — EXTENSÃO DE CÍLIOS
     {"id": "3", "curso_id": "7", "local_id": "30", "turma_codigo": "26/EXTC-007",
@@ -179,22 +186,7 @@ TURMA_OPTIONS = [
      "dias_aula": "Segunda a Sexta", "horario": "13h até 17h", "vagas": 30,
      "data_inicio": "14/12/2026", "encerramento": "18/12/2026", "endereco_id": "28"},
     # ── Turmas adicionadas em 17/11/2026 ──
-    # OPÇÃO 10 — AUXILIAR ADMINISTRATIVO
-    {"id": "10", "curso_id": "10", "local_id": "29", "turma_codigo": "26/ADMN-007",
-     "dias_aula": "Terça e Quinta", "horario": "09h até 12h", "vagas": 30,
-     "data_inicio": "17/11/2026", "encerramento": "01/12/2026", "endereco_id": "29"},
-    # OPÇÃO 11 — MANICURE
-    {"id": "11", "curso_id": "6", "local_id": "29", "turma_codigo": "26/MNCR-012",
-     "dias_aula": "Terça e Quinta", "horario": "13h até 17h", "vagas": 30,
-     "data_inicio": "16/11/2026", "encerramento": "20/11/2026", "endereco_id": "29"},
-    # OPÇÃO 12 — ASSISTENTE DE LOGÍSTICA (ficha veio com início 17/01/2026; usado 17/11/2026)
-    {"id": "12", "curso_id": "13", "local_id": "30", "turma_codigo": "26/ASLO-001",
-     "dias_aula": "Terça e Quinta", "horario": "13h30 até 16h30", "vagas": 30,
-     "data_inicio": "17/11/2026", "encerramento": "01/12/2026", "endereco_id": "30"},
-    # OPÇÃO 13 — MONITOR LAZER E RECREAÇÃO
-    {"id": "13", "curso_id": "14", "local_id": "31", "turma_codigo": "26/MLRE-001",
-     "dias_aula": "Terça e Quinta", "horario": "13h30 até 16h30", "vagas": 30,
-     "data_inicio": "17/11/2026", "encerramento": "01/12/2026", "endereco_id": "31"},
+    # (Opções 10, 11, 12 e 13 removidas em 19/11/2026)
     # OPÇÃO 14 — COSTURA
     {"id": "14", "curso_id": "12", "local_id": "34", "turma_codigo": "26/COST-008",
      "dias_aula": "Segunda a Sexta", "horario": "08h até 12h", "vagas": 30,
