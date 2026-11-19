@@ -53,6 +53,8 @@ LOCAL_OPTIONS = [
     {"id": "34", "nome": "ATELIÊ CONJUNTO CEARÁ"},
     {"id": "35", "nome": "ATELIÊ CONJUNTO PALMEIRAS"},
     {"id": "36", "nome": "ATELIÊ BARRA DO CEARÁ"},
+    {"id": "37", "nome": "ATELIÊ CANIDEZINHO (CENTRO CULTURAL)"},
+    {"id": "38", "nome": "CRAS DA SERRINHA"},
 ]
 COURSE_CATALOG = [
     {"id": "1",  "nome": "INTELIGÊNCIA ARTIFICIAL"},
@@ -97,6 +99,8 @@ ADDRESS_OPTIONS = {
     "34": "📍Avenida Alanis Maria Laurindo de Oliveira, nº 461, bairro Conjunto Ceará - Fortaleza, CE - CEP.: 60533-603",
     "35": "📍Avenida Castelo de Castro, nº 2842, bairro Conjunto Palmeiras - Fortaleza, CE - CEP.: 60870-066",
     "36": "📍Avenida Presidente Castelo Branco, nº 6417, bairro Barra do Ceará - Fortaleza, CE - CEP.: 60334-105",
+    "37": "📍Avenida General Osório de Paiva, nº 6061, bairro Canindezinho - Fortaleza, CE - CEP.: 60731-335",
+    "38": "📍Rua Inácio Parente, nº 100, bairro Serrinha - Fortaleza, CE - CEP.: 60741-280",
 }
 # Turmas finalizadas removidas em 06/10/2026:
 # 26/INAT-004, 26/MARK-006, 26/RECP-001, 26/SOMD-008, 26/MNCR-010
@@ -199,6 +203,31 @@ TURMA_OPTIONS = [
     {"id": "16", "curso_id": "12", "local_id": "36", "turma_codigo": "26/COST-010",
      "dias_aula": "Terça a Sexta", "horario": "08h até 12h", "vagas": 30,
      "data_inicio": "01/12/2026", "encerramento": "18/12/2026", "endereco_id": "36"},
+    # ── Turmas adicionadas em 19/11/2026 ──
+    # OPÇÃO 17 — COSTURA
+    {"id": "17", "curso_id": "12", "local_id": "37", "turma_codigo": "26/COST-011",
+     "dias_aula": "Terça a Sexta", "horario": "08h até 12h", "vagas": 30,
+     "data_inicio": "01/12/2026", "encerramento": "18/12/2026", "endereco_id": "37"},
+    # OPÇÃO 18 — COSTURA
+    {"id": "18", "curso_id": "12", "local_id": "36", "turma_codigo": "26/COST-012",
+     "dias_aula": "Terça a Sexta", "horario": "13h até 17h", "vagas": 30,
+     "data_inicio": "01/12/2026", "encerramento": "18/12/2026", "endereco_id": "36"},
+    # OPÇÃO 19 — COSTURA
+    {"id": "19", "curso_id": "12", "local_id": "35", "turma_codigo": "26/COST-013",
+     "dias_aula": "Segunda a Sexta", "horario": "13h até 17h", "vagas": 30,
+     "data_inicio": "03/12/2026", "encerramento": "18/12/2026", "endereco_id": "35"},
+    # OPÇÃO 20 — COSTURA
+    {"id": "20", "curso_id": "12", "local_id": "38", "turma_codigo": "26/COST-014",
+     "dias_aula": "Segunda a Sexta", "horario": "08h até 12h", "vagas": 30,
+     "data_inicio": "03/12/2026", "encerramento": "18/12/2026", "endereco_id": "38"},
+    # OPÇÃO 21 — COSTURA
+    {"id": "21", "curso_id": "12", "local_id": "34", "turma_codigo": "26/COST-015",
+     "dias_aula": "Segunda a Sexta", "horario": "13h até 17h", "vagas": 30,
+     "data_inicio": "03/12/2026", "encerramento": "18/12/2026", "endereco_id": "34"},
+    # OPÇÃO 22 — COSTURA
+    {"id": "22", "curso_id": "12", "local_id": "38", "turma_codigo": "26/COST-016",
+     "dias_aula": "Segunda a Sexta", "horario": "13h até 17h", "vagas": 30,
+     "data_inicio": "03/12/2026", "encerramento": "18/12/2026", "endereco_id": "38"},
 ]
 COMO_CONHECEU_OPCOES = ["Facebook", "Instagram", "Whatsapp", "Outros"]
 def build_course_options():
