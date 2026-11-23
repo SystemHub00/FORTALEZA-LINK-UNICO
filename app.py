@@ -500,10 +500,6 @@ TEMPLATE_WIZARD = r"""
     <header class="main-header">
         <div class="header-inner">
             <img src="/static/logo-prefeitura.png" alt="Prefeitura de Fortaleza" loading="eager">
-            <div class="header-title">
-                <p class="brand">QUALIFICAÇÃO PROFISSIONAL</p>
-                <p class="sub">Prefeitura de Fortaleza &bull; SMTE</p>
-            </div>
             <img src="/static/logoprojeto.jpeg" alt="Logo do Projeto" loading="eager">
         </div>
     </header>
@@ -823,10 +819,6 @@ TEMPLATE_CONFIRMACAO = r"""
     <header class="main-header">
         <div class="header-inner">
             <img src="/static/logo-prefeitura.png" alt="Prefeitura de Fortaleza" loading="eager">
-            <div class="header-title">
-                <p class="brand">QUALIFICAÇÃO PROFISSIONAL</p>
-                <p class="sub">Prefeitura de Fortaleza &bull; SMTE</p>
-            </div>
             <img src="/static/logoprojeto.jpeg" alt="Logo do Projeto" loading="eager">
         </div>
     </header>
