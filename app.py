@@ -156,6 +156,8 @@ ADDRESS_OPTIONS = {
 # 26/COST-009 - Costura (ATELIÊ CONJUNTO PALMEIRAS) — horário 08h até 12h
 # 26/COST-010 - Costura (ATELIÊ BARRA DO CEARÁ) — horário 08h até 12h
 # 26/COST-012 - Costura (ATELIÊ BARRA DO CEARÁ) — horário 13h até 17h
+# 26/EXTC-007 - Extensão de Cílios (SINE MUNICIPAL ALDEOTA)
+# 26/INAT-009 - Inteligência Artificial (SINE MUNICIPAL MARAPONGA)
 # Turmas adicionadas em 16/11/2026:
 TURMA_OPTIONS = [
     # OPÇÃO 1 — PEDICURE
@@ -166,14 +168,6 @@ TURMA_OPTIONS = [
     {"id": "2", "curso_id": "11", "local_id": "29", "turma_codigo": "26/DSBR-014",
      "dias_aula": "Segunda a Sexta", "horario": "13h30 até 16h30", "vagas": 30,
      "data_inicio": "30/11/2026", "encerramento": "04/12/2026", "endereco_id": "29"},
-    # OPÇÃO 3 — EXTENSÃO DE CÍLIOS
-    {"id": "3", "curso_id": "7", "local_id": "30", "turma_codigo": "26/EXTC-007",
-     "dias_aula": "Segunda a Sexta", "horario": "13h30 até 16h30", "vagas": 30,
-     "data_inicio": "07/12/2026", "encerramento": "11/12/2026", "endereco_id": "30"},
-    # OPÇÃO 4 — INTELIGÊNCIA ARTIFICIAL
-    {"id": "4", "curso_id": "1", "local_id": "32", "turma_codigo": "26/INAT-009",
-     "dias_aula": "Terça e Quinta", "horario": "13h30 até 16h30", "vagas": 30,
-     "data_inicio": "01/12/2026", "encerramento": "15/12/2026", "endereco_id": "32"},
     # OPÇÃO 5 — MARKETING DIGITAL
     {"id": "5", "curso_id": "2", "local_id": "33", "turma_codigo": "26/MARK-011",
      "dias_aula": "Terça e Quinta", "horario": "13h até 17h", "vagas": 30,
