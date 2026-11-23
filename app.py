@@ -335,292 +335,535 @@ def processar_inscricao_em_segundo_plano(dados, form_data):
         traceback.print_exc()
         print(f"INSCRICAO_NAO_ENVIADA_SUPABASE {protocolo}", flush=True)
 
-TEMPLATE_WIZARD = """
+TEMPLATE_WIZARD = r"""
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Inscrição — Programa de Qualificação Profissional</title>
-<style>
-  :root {
-    --cor-principal: #8b0000;
-    --cor-hover: #6b0000;
-    --cor-fundo: #f5f5f5;
-    --cor-branco: #ffffff;
-    --cor-texto: #333333;
-    --cor-borda: #dddddd;
-    --cor-sucesso: #2d6a4f;
-    --cor-erro: #c0392b;
-    --raio-borda: 8px;
-    --sombra: 0 2px 10px rgba(0,0,0,0.1);
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: var(--cor-fundo); color: var(--cor-texto); min-height: 100vh; }
-  .header { background: var(--cor-principal); color: white; padding: 20px; text-align: center; box-shadow: 0 2px 5px rgba(0,0,0,0.2); }
-  .header h1 { font-size: 1.4rem; font-weight: 700; margin-bottom: 4px; }
-  .header p  { font-size: 0.9rem; opacity: 0.85; }
-  .hero { background: linear-gradient(135deg, var(--cor-principal) 0%, #5a0000 100%); color: white; padding: 40px 20px; text-align: center; }
-  .hero h2 { font-size: 1.8rem; margin-bottom: 10px; }
-  .hero p  { font-size: 1rem; opacity: 0.9; max-width: 600px; margin: 0 auto 20px; }
-  .cursos-disponiveis { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 16px; }
-  .curso-tag { background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.4); border-radius: 20px; padding: 6px 14px; font-size: 0.85rem; font-weight: 500; color: white; }
-  .progress-bar { background: #e0e0e0; height: 6px; }
-  .progress-fill { background: var(--cor-principal); height: 100%; transition: width 0.3s ease; }
-  .steps-indicator { display: flex; justify-content: center; gap: 8px; padding: 16px; background: white; border-bottom: 1px solid var(--cor-borda); flex-wrap: wrap; }
-  .step { display: flex; align-items: center; gap: 6px; font-size: 0.8rem; color: #999; }
-  .step.active { color: var(--cor-principal); font-weight: 600; }
-  .step.done   { color: var(--cor-sucesso); }
-  .step-num { width: 24px; height: 24px; border-radius: 50%; border: 2px solid currentColor; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 700; }
-  .step.done .step-num { background: var(--cor-sucesso); color: white; border-color: var(--cor-sucesso); }
-  .container { max-width: 650px; margin: 30px auto; padding: 0 16px 40px; }
-  .card { background: white; border-radius: var(--raio-borda); box-shadow: var(--sombra); padding: 28px; }
-  .card h3  { font-size: 1.2rem; color: var(--cor-principal); margin-bottom: 20px; padding-bottom: 10px; border-bottom: 2px solid var(--cor-principal); }
-  .form-group { margin-bottom: 18px; }
-  .form-group label { display: block; font-weight: 600; margin-bottom: 6px; font-size: 0.9rem; color: #555; }
-  .form-group input, .form-group select { width: 100%; padding: 10px 14px; border: 1px solid var(--cor-borda); border-radius: var(--raio-borda); font-size: 0.95rem; transition: border-color 0.2s; background: white; }
-  .form-group input:focus, .form-group select:focus { outline: none; border-color: var(--cor-principal); box-shadow: 0 0 0 3px rgba(139,0,0,0.1); }
-  .btn { display: inline-block; padding: 12px 28px; border-radius: var(--raio-borda); font-size: 1rem; font-weight: 600; cursor: pointer; border: none; transition: all 0.2s; text-decoration: none; }
-  .btn-primary { background: var(--cor-principal); color: white; width: 100%; text-align: center; margin-top: 8px; }
-  .btn-primary:hover { background: var(--cor-hover); }
-  .btn-secondary { background: #e0e0e0; color: #555; }
-  .btn-secondary:hover { background: #c8c8c8; }
-  .btn-row { display: flex; gap: 10px; margin-top: 10px; }
-  .btn-row .btn { flex: 1; text-align: center; }
-  .error-msg { background: #fdecea; border: 1px solid #f5c6cb; color: var(--cor-erro); padding: 10px 14px; border-radius: var(--raio-borda); margin-bottom: 16px; font-size: 0.9rem; }
-  .review-row { display: flex; padding: 10px 0; border-bottom: 1px solid #f0f0f0; gap: 12px; }
-  .review-row:last-child { border-bottom: none; }
-  .review-label { font-weight: 600; color: #666; min-width: 130px; font-size: 0.88rem; }
-  .review-value { color: var(--cor-texto); font-size: 0.95rem; flex: 1; }
-  .opcao-card { border: 2px solid var(--cor-borda); border-radius: var(--raio-borda); padding: 14px 16px; margin-bottom: 10px; cursor: pointer; transition: all 0.2s; display: flex; align-items: flex-start; gap: 12px; }
-  .opcao-card:hover { border-color: var(--cor-principal); background: #fff5f5; }
-  .opcao-card input[type=radio] { margin-top: 4px; accent-color: var(--cor-principal); flex-shrink: 0; }
-  .opcao-card label { cursor: pointer; flex: 1; }
-  .opcao-titulo  { font-weight: 700; font-size: 0.95rem; color: var(--cor-principal); }
-  .opcao-detalhe { font-size: 0.82rem; color: #666; margin-top: 2px; }
-  .opcao-card.selected { border-color: var(--cor-principal); background: #fff5f5; }
-  .alert-info { background: #e8f4fd; border: 1px solid #bee5eb; color: #0c5460; padding: 10px 14px; border-radius: var(--raio-borda); margin-bottom: 16px; font-size: 0.88rem; }
-  @media (max-width: 480px) {
-    .header h1 { font-size: 1.1rem; }
-    .hero h2   { font-size: 1.3rem; }
-    .card { padding: 18px; }
-    .review-label { min-width: 100px; }
-    .review-row { flex-direction: column; gap: 2px; }
-  }
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Cursos Gratuitos em Fortaleza | Qualificação Profissional</title>
+    <meta name="description" content="Cursos gratuitos com certificado em Fortaleza. Inscrição em poucos minutos. Vagas limitadas.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --background: 0 0% 97%;
+            --foreground: 215 25% 15%;
+            --card: 0 0% 100%;
+            --primary: 0 100% 27%;
+            --primary-light: 0 80% 40%;
+            --primary-foreground: 0 0% 100%;
+            --secondary: 0 10% 95%;
+            --accent: 0 60% 95%;
+            --muted: 0 10% 95%;
+            --muted-foreground: 215 16% 47%;
+            --destructive: 0 84% 60%;
+            --success: 142 71% 45%;
+            --warning: 38 92% 50%;
+            --border: 0 10% 88%;
+            --input: 0 10% 88%;
+            --ring: 0 100% 27%;
+            --radius: 1rem;
+            --gradient-primary: linear-gradient(135deg, hsl(0 100% 27%) 0%, hsl(0 80% 40%) 100%);
+            --gradient-hero: linear-gradient(135deg, hsl(0 100% 27%) 0%, hsl(0 70% 35%) 50%, hsl(0 100% 27%) 100%);
+            --shadow-soft: 0 4px 6px rgba(139,0,0,.05);
+            --shadow-md: 0 8px 16px rgba(139,0,0,.10);
+            --shadow-hover: 0 8px 24px rgba(139,0,0,.12);
+            --field-height: 38px;
+        }
+        * { box-sizing: border-box; }
+        html, body { min-height: 100%; margin: 0; padding: 0; width: 100%; max-width: 100%; overflow-x: hidden; }
+        body { min-height: 100vh; background: hsl(var(--background)); color: hsl(var(--foreground)); font-family: 'Inter', Arial, sans-serif; }
+        .main-header { position: fixed; top: 0; left: 0; right: 0; z-index: 50; border-bottom: 1px solid hsl(var(--border)); background: hsl(var(--card) / 0.95); backdrop-filter: blur(8px); box-shadow: var(--shadow-soft); }
+        .header-inner { display: flex; align-items: center; justify-content: center; gap: 16px; padding: 10px 16px; }
+        .header-inner img { height: 44px; object-fit: contain; }
+        .header-title { text-align: left; }
+        .header-title .brand { margin: 0; font-size: 0.85rem; font-weight: 800; color: hsl(var(--primary)); line-height: 1.2; }
+        .header-title .sub { margin: 0; font-size: 0.7rem; color: hsl(var(--muted-foreground)); }
+        .wizard-page { width: min(900px, calc(100% - 16px)); margin: 0 auto; padding: 76px 0 18px; text-align: center; }
+        .wizard-progress { margin: 18px auto 22px; padding: 18px 18px 20px; border-radius: calc(var(--radius) * 1.75); background: hsl(var(--card)); box-shadow: var(--shadow-md); }
+        .progress-top-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+        .progress-step-label { font-size: 0.9rem; font-weight: 700; color: hsl(var(--foreground)); }
+        .progress-percent { font-size: 0.9rem; font-weight: 700; color: hsl(var(--primary)); }
+        .wizard-track { position: relative; width: 100%; height: 14px; background: hsl(var(--secondary)); border-radius: 999px; overflow: visible; }
+        .wizard-fill { height: 100%; background: var(--gradient-primary); border-radius: 999px; transition: width 0.3s ease; }
+        .wizard-labels { display: grid; grid-template-columns: repeat(4,1fr); gap: 10px; margin-top: 14px; }
+        .wizard-label { padding: 12px 10px; border: 1px solid hsl(var(--border)); border-radius: var(--radius); background: hsl(var(--card)); color: hsl(var(--primary)); font-size: 0.92rem; font-weight: 700; text-align: center; }
+        .wizard-label.ativo { border-color: hsl(var(--primary)); background: hsl(var(--accent)); color: hsl(var(--primary)); }
+        .wizard-shell { background: hsl(var(--card) / 0.96); border: 1px solid hsl(var(--border)); border-radius: calc(var(--radius) * 2); box-shadow: var(--shadow-hover); overflow: hidden; }
+        .wizard-panel { padding: 18px 8px; }
+        @keyframes surgir { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:translateY(0); } }
+        .wizard-panel { animation: surgir 0.28s ease; }
+        .hero-grid { display: grid; grid-template-columns: minmax(0,1fr); gap: 14px; align-items: center; justify-items: center; }
+        .hero-card { padding: 0; border-radius: 0; background: transparent; border: none; width: 100%; text-align: center; color: hsl(var(--foreground)); box-shadow: none; }
+        .hero-pill { display: inline-flex; align-items: center; gap: 8px; padding: 7px 16px; border-radius: 999px; background: hsl(var(--primary) / 0.1); color: hsl(var(--primary)); font-size: 0.75rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; animation: pulse-soft 2.4s ease-in-out infinite; }
+        @keyframes pulse-soft { 0%,100% { opacity: 1; } 50% { opacity: 0.6; } }
+        .hero-title-accent { color: hsl(var(--primary)); }
+        .trust-badges { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; margin-top: 14px; }
+        .trust-badge { display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 999px; background: hsl(var(--secondary)); color: hsl(var(--foreground)); font-size: 0.75rem; font-weight: 700; }
+        .hero-title { margin: 16px 0 10px; color: hsl(var(--foreground)); font-weight: 800; letter-spacing: -0.02em; font-size: clamp(1.5rem,3.4vw,2.4rem); line-height: 1.2; }
+        .panel-title { margin: 18px 0 10px; color: hsl(var(--primary)); font-weight: 900; letter-spacing: -0.03em; font-size: clamp(1.7rem,3vw,2.4rem); }
+        .hero-subtitle { margin: 0; color: hsl(var(--muted-foreground)); font-size: 0.95rem; line-height: 1.55; }
+        .panel-subtitle { margin: 0; color: hsl(var(--muted-foreground)); font-size: 1.05rem; line-height: 1.55; }
+        .hero-highlights { display: grid; gap: 10px; margin-top: 16px; }
+        .hero-highlight { padding: 14px 14px; color: hsl(var(--foreground)); font-size: 0.95rem; font-weight: 700; border-radius: var(--radius); border: 2px solid transparent; background: hsl(var(--card)); box-shadow: var(--shadow-soft); }
+        .hero-highlight strong { display: block; color: hsl(var(--primary)); font-size: 1.15rem; margin-bottom: 4px; }
+        .course-accordion-wrap { margin-top: 22px; text-align: left; }
+        .accordion-heading { margin: 0 0 12px; font-size: 1.05rem; font-weight: 800; color: hsl(var(--foreground)); text-align: center; }
+        .course-accordion { display: grid; gap: 10px; }
+        .accordion-item { border-radius: var(--radius); overflow: hidden; }
+        .accordion-header { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; padding: 14px 16px; border: 2px solid transparent; border-radius: var(--radius); background: hsl(var(--card)); box-shadow: var(--shadow-soft); cursor: pointer; transition: all 0.2s ease; }
+        .accordion-header:hover { border-color: hsl(var(--primary) / 0.3); }
+        .accordion-item.aberto .accordion-header { border-color: hsl(var(--primary)); box-shadow: var(--shadow-md); }
+        .accordion-icon { font-size: 1.5rem; flex-shrink: 0; }
+        .accordion-header-text { flex: 1; min-width: 0; }
+        .accordion-curso-nome { display: block; font-size: 1rem; font-weight: 800; color: hsl(var(--foreground)); }
+        .accordion-curso-count { display: block; font-size: 0.78rem; color: hsl(var(--muted-foreground)); }
+        .accordion-chevron { flex-shrink: 0; font-size: 1.3rem; font-weight: 900; color: hsl(var(--muted-foreground)); transition: transform 0.2s ease; }
+        .accordion-item.aberto .accordion-chevron { transform: rotate(90deg); color: hsl(var(--primary)); }
+        .accordion-panel { display: none; padding: 8px 4px 2px 6px; }
+        .accordion-item.aberto .accordion-panel { display: grid; gap: 8px; margin-top: 6px; }
+        .turma-card { background: hsl(var(--card)); border-radius: calc(var(--radius) * 0.9); box-shadow: var(--shadow-soft); padding: 14px; }
+        .turma-info { display: grid; gap: 6px; font-size: 0.8rem; color: hsl(var(--muted-foreground)); margin-bottom: 10px; }
+        .turma-local { display: flex; align-items: flex-start; gap: 6px; }
+        .turma-local strong { color: hsl(var(--foreground)); font-weight: 700; }
+        .turma-endereco { font-size: 0.74rem; }
+        .turma-linha { display: flex; align-items: center; gap: 6px; }
+        .turma-select-btn { width: 100%; height: 44px; font-size: 0.9rem; }
+        .step-card { border-radius: calc(var(--radius) * 1.25); border: 2px solid transparent; background: hsl(var(--card)); box-shadow: var(--shadow-soft); padding: 18px 16px; width: 100%; margin: 0 auto; text-align: center; }
+        .step-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px 12px; margin-top: 10px; align-items: start; }
+        .step-grid.step-grid--stacked { grid-template-columns: minmax(0,1fr); max-width: 540px; margin-left: auto; margin-right: auto; }
+        .form-group { display: flex; flex-direction: column; gap: 4px; width: 100%; align-self: start; align-items: center; text-align: center; }
+        .form-group.full { grid-column: 1/-1; }
+        .form-group label, .review-title { color: hsl(var(--primary)); font-size: 1rem; font-weight: 800; }
+        .form-group input, .form-group select, .form-group textarea { display: block; width: 100% !important; max-width: 100% !important; min-width: 0 !important; margin: 0 !important; box-sizing: border-box; min-height: 38px; height: 38px; padding: 7px 10px; border: 1.5px solid hsl(var(--input)); border-radius: 0.65rem; background: hsl(var(--secondary)); color: hsl(var(--foreground)); font: inherit; line-height: 1.2; text-align: left; outline: none; transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease; }
+        .form-group select { appearance: none; -webkit-appearance: none; -moz-appearance: none; background-image: url('data:image/svg+xml;utf8,<svg fill="%238b0000" height="20" viewBox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg"><path d="M7 10l5 5 5-5z"/></svg>'); background-repeat: no-repeat; background-position: right 14px center; background-size: 20px 20px; padding-right: 44px; }
+        .form-group textarea { min-height: 60px; height: auto; resize: vertical; }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: hsl(var(--ring)); background: hsl(var(--card)); box-shadow: 0 0 0 4px hsl(var(--ring) / 0.14); }
+        .form-group { align-items: stretch; text-align: left; }
+        .form-group label { width: 100%; text-align: left; }
+        .balao-erro[hidden] { display: none; }
+        .erro-campo { border-color: hsl(var(--destructive)) !important; box-shadow: 0 0 0 4px hsl(var(--destructive) / 0.14) !important; }
+        .error-banner { background: hsl(var(--destructive) / 0.08); border: 1.5px solid hsl(var(--destructive) / 0.3); color: hsl(var(--destructive)); padding: 12px 16px; border-radius: var(--radius); margin-bottom: 16px; font-size: 0.9rem; font-weight: 600; text-align: left; }
+        .info-note-box { margin-top: 16px; padding: 14px; border-radius: var(--radius); background: hsl(var(--secondary) / 0.6); text-align: left; }
+        .info-note-box strong { display: block; margin-bottom: 8px; color: hsl(var(--foreground)); font-size: 0.92rem; }
+        .info-note-box ul { margin: 0; padding-left: 18px; color: hsl(var(--muted-foreground)); font-size: 0.85rem; line-height: 1.6; }
+        .review-layout { display: grid; grid-template-columns: 1fr; gap: 8px; margin-top: 10px; max-width: 540px; margin-left: auto; margin-right: auto; }
+        .review-box { border-radius: calc(var(--radius) * 1.25); border: 2px solid transparent; background: hsl(var(--card)); box-shadow: var(--shadow-soft); padding: 10px; text-align: center; }
+        .review-box.full { grid-column: 1/-1; }
+        .review-list { display: grid; gap: 6px; margin-top: 8px; text-align: left; }
+        .review-item { display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 8px; padding: 7px 9px; border-radius: 0.65rem; background: hsl(var(--accent)); text-align: left; }
+        .review-item strong { color: hsl(var(--primary)); font-size: 0.88rem; white-space: nowrap; }
+        .review-item strong::after { content: ':'; }
+        .review-item span { color: hsl(var(--foreground)); font-size: 0.94rem; word-break: break-word; text-align: left; }
+        .review-check { display: flex; gap: 12px; align-items: flex-start; padding: 10px 12px; border-radius: var(--radius); background: hsl(var(--accent)); color: hsl(var(--foreground)); line-height: 1.45; text-align: left; }
+        .review-check input { margin-top: 3px; width: 20px; min-width: 20px; height: 20px; flex: 0 0 20px; accent-color: hsl(var(--primary)); }
+        .review-check span { flex: 1 1 auto; min-width: 0; }
+        .elegibilidade-nota { margin-bottom: 10px; color: hsl(var(--muted-foreground)); font-size: 0.98rem; text-align: left; }
+        .elegibilidade-nota strong { color: hsl(var(--primary)); }
+        .review-declaracao { margin-top: 10px; text-align: left; color: hsl(var(--foreground)); }
+        .review-declaracao strong { color: hsl(var(--primary)); }
+        .review-box .form-group { align-items: stretch; text-align: left; }
+        .review-box .form-group label { width: 100%; text-align: left; }
+        .panel-actions { display: flex; flex-direction: row; align-items: center; gap: 16px; justify-content: space-between; margin-top: 28px; padding-top: 20px; border-top: 1px solid hsl(var(--border)); max-width: 420px; margin-left: auto; margin-right: auto; }
+        .panel-actions > * { flex: 1; }
+        .cta-button, .submit-button, .secondary-button { border: none; border-radius: 999px; font: inherit; font-weight: 700; cursor: pointer; transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease, filter 0.16s ease; }
+        .cta-button, .submit-button { background: var(--gradient-primary); color: hsl(var(--primary-foreground)); box-shadow: var(--shadow-soft); min-height: 48px; padding: 12px 22px; letter-spacing: 0.01em; width: 100%; font-size: 1rem; }
+        .cta-button:hover, .submit-button:hover { filter: brightness(1.1); transform: scale(1.03); }
+        .cta-button:active, .submit-button:active { transform: scale(0.97); }
+        .secondary-button { background: hsl(var(--card)); color: hsl(var(--foreground)); border: 1.5px solid hsl(var(--border)); min-height: 48px; padding: 12px 22px; letter-spacing: 0.01em; width: 100%; font-size: 1rem; }
+        .secondary-button:hover { transform: scale(1.03); }
+        .opcao-radio-group { display: grid; gap: 10px; margin-top: 10px; }
+        .opcao-card { border: 2px solid hsl(var(--border)); border-radius: var(--radius); padding: 14px 16px; cursor: pointer; transition: all 0.2s; display: flex; align-items: flex-start; gap: 12px; background: hsl(var(--card)); box-shadow: var(--shadow-soft); }
+        .opcao-card:hover { border-color: hsl(var(--primary) / 0.4); }
+        .opcao-card.selected { border-color: hsl(var(--primary)); background: hsl(var(--accent)); }
+        .opcao-card input[type=radio] { margin-top: 4px; accent-color: hsl(var(--primary)); flex-shrink: 0; }
+        .opcao-card label { cursor: pointer; flex: 1; text-align: left; }
+        .opcao-titulo { font-weight: 800; font-size: 0.95rem; color: hsl(var(--primary)); }
+        .opcao-detalhe { font-size: 0.82rem; color: hsl(var(--muted-foreground)); margin-top: 4px; }
+        @media (max-width: 860px) { .hero-grid, .review-layout { grid-template-columns: 1fr; } .step-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; } .step-grid.step-grid--stacked { grid-template-columns: minmax(0,1fr); max-width: 540px; } }
+        @media (max-width: 640px) {
+            :root { --field-height: 32px; }
+            html,body { width:100%!important; max-width:100%!important; overflow-x:hidden!important; } body * { min-width: 0; } body { overflow-x: hidden; }
+            .main-header { padding: 0; } .header-inner { padding: 8px 12px; gap: 10px; } .header-inner img { height: 36px; }
+            .wizard-page { width:calc(100% - 8px)!important; max-width:100%!important; padding:68px 0 10px !important; } .wizard-progress, .wizard-panel { width:100%!important; max-width:100%!important; padding:8px; } .wizard-labels { grid-template-columns: 1fr; gap: 6px; }
+            .hero-card, .step-card, .review-box { width:100%!important; max-width:100%!important; padding:8px; }
+            .panel-actions > * { width: 100%; }
+            .step-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 6px; } .step-grid.step-grid--stacked { grid-template-columns: minmax(0,1fr); max-width: 100%; } .review-layout { grid-template-columns: 1fr; max-width: 100%; gap: 10px; }
+            .review-item, .form-group, .form-group input, .form-group select, .form-group textarea, .wizard-shell, .panel-actions, .review-check, .balao-erro { width:100%!important; max-width:100%!important; }
+            .form-group label, .review-title, .review-item span, .review-check { word-break: break-word; } img, svg { max-width:100%!important; height:auto!important; }
+            .form-group input, .form-group select, .form-group textarea { min-height:32px; height:32px; font-size:0.98em; } .form-group textarea { min-height:60px; height:auto; }
+            .hero-title, .panel-title { font-size: 1.3rem; } .hero-subtitle, .panel-subtitle { font-size: 0.92rem; } .wizard-shell { border-radius: 1.1rem; } .form-group.full { grid-column: auto; }
+        }
+    </style>
 </head>
 <body>
-<div class="header">
-  <h1>Programa de Qualificação Profissional</h1>
-  <p>Prefeitura de Fortaleza — Secretaria Municipal do Trabalho e Empreendedorismo</p>
-</div>
-{% if etapa == "inicio" %}
-<div class="hero">
-  <h2>Cursos Gratuitos de Qualificação</h2>
-  <p>Inscreva-se agora e garanta sua vaga em um dos nossos cursos profissionalizantes gratuitos.</p>
-  <div class="cursos-disponiveis">
-    {% for curso in cursos_ativos %}
-    <span class="curso-tag">{{ curso.nome }}</span>
-    {% endfor %}
-  </div>
-</div>
-{% endif %}
-<div class="progress-bar">
-  <div class="progress-fill" style="width: {{ progresso }}%;"></div>
-</div>
-<div class="steps-indicator">
-  <div class="step {{ 'active' if etapa=='inicio' else 'done' }}">
-    <span class="step-num">{{ '✓' if etapa not in ['inicio'] else '1' }}</span> Início
-  </div>
-  <div class="step {{ 'active' if etapa=='dados' else ('done' if etapa in ['escolher','revisao'] else '') }}">
-    <span class="step-num">{{ '✓' if etapa in ['escolher','revisao'] else '2' }}</span> Dados Pessoais
-  </div>
-  <div class="step {{ 'active' if etapa=='escolher' else ('done' if etapa=='revisao' else '') }}">
-    <span class="step-num">{{ '✓' if etapa=='revisao' else '3' }}</span> Escolher Curso
-  </div>
-  <div class="step {{ 'active' if etapa=='revisao' else '' }}">
-    <span class="step-num">4</span> Revisão
-  </div>
-</div>
-<div class="container">
-  <div class="card">
-  {% if erro %}<div class="error-msg">⚠️ {{ erro }}</div>{% endif %}
+    <header class="main-header">
+        <div class="header-inner">
+            <img src="/static/logo-prefeitura.png" alt="Prefeitura de Fortaleza" loading="eager">
+            <div class="header-title">
+                <p class="brand">QUALIFICAÇÃO PROFISSIONAL</p>
+                <p class="sub">Prefeitura de Fortaleza &bull; SMTE</p>
+            </div>
+        </div>
+    </header>
+    <main>
+    <div class="wizard-page">
+        <div class="wizard-progress">
+            <div class="progress-top-row">
+                <span class="progress-step-label">
+                    {% if etapa == "inicio" %}Passo 1 de 4
+                    {% elif etapa == "dados" %}Passo 2 de 4
+                    {% elif etapa == "escolher" %}Passo 3 de 4
+                    {% elif etapa == "revisao" %}Passo 4 de 4
+                    {% else %}Passo 1 de 4{% endif %}
+                </span>
+                <span class="progress-percent">{{ progresso }}%</span>
+            </div>
+            <div class="wizard-track">
+                <div class="wizard-fill" style="width: {{ progresso }}%;"></div>
+            </div>
+            <div class="wizard-labels">
+                <div class="wizard-label {% if etapa == 'inicio' %}ativo{% endif %}">1. In&#237;cio</div>
+                <div class="wizard-label {% if etapa == 'dados' %}ativo{% endif %}">2. Dados pessoais</div>
+                <div class="wizard-label {% if etapa == 'escolher' %}ativo{% endif %}">3. Escolher</div>
+                <div class="wizard-label {% if etapa == 'revisao' %}ativo{% endif %}">4. Revis&#227;o</div>
+            </div>
+        </div>
+        <div class="wizard-shell">
 
-  {% if etapa == "inicio" %}
-    <h3>Bem-vindo(a)!</h3>
-    <p style="margin-bottom:20px;color:#555;font-size:0.95rem;">Para se inscrever, clique no botão abaixo e preencha o formulário em poucos minutos.</p>
-    <form method="post">
-      <input type="hidden" name="etapa" value="inicio">
-      <button type="submit" class="btn btn-primary">Iniciar Inscrição →</button>
-    </form>
+        {% if etapa == "inicio" %}
+        <div class="wizard-panel">
+            <div class="hero-grid"><div class="hero-card">
+                <span class="hero-pill">&#x1F525; INSCRI&#199;&#213;ES ABERTAS &mdash; INSCREVA-SE J&#193;</span>
+                <h1 class="hero-title">CURSOS <span class="hero-title-accent">GRATUITOS</span> EM FORTALEZA</h1>
+                <p class="hero-subtitle">Programa de Qualifica&#231;&#227;o Profissional &bull; Prefeitura de Fortaleza</p>
+                <div class="trust-badges">
+                    <span class="trust-badge">&#10024; 100% Gratuito</span>
+                    <span class="trust-badge">&#127942; Certificado</span>
+                    <span class="trust-badge">&#127891; Qualifica&#231;&#227;o Profissional</span>
+                </div>
+                <div class="hero-highlights">
+                    <div class="hero-highlight">
+                        <strong>BENEF&#205;CIOS</strong>
+                        Curso 100% gratuito com certificado de conclus&#227;o e material did&#225;tico incluso.
+                    </div>
+                    <div class="hero-highlight">
+                        <strong>QUALIFICA&#199;&#195;O PROFISSIONAL</strong>
+                        Amplie suas oportunidades e fortale&#231;a sua entrada no mercado de trabalho com capacita&#231;&#227;o gratuita.
+                    </div>
+                </div>
+            </div></div>
+            <div class="course-accordion-wrap">
+                <h2 class="accordion-heading">Escolha seu curso ({{ cursos_ativos|length }} op&#231;&#245;es dispon&#237;veis):</h2>
+                <div class="course-accordion" id="course-accordion">
+                    {% set ns = namespace(cursos_vistos=[]) %}
+                    {% for op in opcoes %}
+                    {% if op.curso_id not in ns.cursos_vistos %}
+                    {% set ns.cursos_vistos = ns.cursos_vistos + [op.curso_id] %}
+                    {% set turmas_do_curso = opcoes | selectattr("curso_id", "equalto", op.curso_id) | list %}
+                    <div class="accordion-item" id="accordion-{{ op.curso_id }}">
+                        <button type="button" class="accordion-header" onclick="toggleAccordion('{{ op.curso_id }}')">
+                            <span class="accordion-icon">&#127891;</span>
+                            <span class="accordion-header-text">
+                                <span class="accordion-curso-nome">{{ op.curso }}</span>
+                                <span class="accordion-curso-count">{{ turmas_do_curso|length }} turma{{ 's' if turmas_do_curso|length > 1 else '' }} dispon&#237;ve{{ 'is' if turmas_do_curso|length > 1 else 'l' }}</span>
+                            </span>
+                            <span class="accordion-chevron" id="chevron-{{ op.curso_id }}">&#8250;</span>
+                        </button>
+                        <div class="accordion-panel" id="panel-{{ op.curso_id }}">
+                            {% for turma in turmas_do_curso %}
+                            <div class="turma-card">
+                                <div class="turma-info">
+                                    <div class="turma-local">
+                                        <span>&#128205;</span>
+                                        <span><strong>{{ turma.local }}</strong><br><span class="turma-endereco">{{ turma.endereco_curso }}</span></span>
+                                    </div>
+                                    <div class="turma-linha"><span>&#128197;</span> {{ turma.dias_aula }} &bull; {{ turma.data_inicio }} a {{ turma.encerramento }}</div>
+                                    <div class="turma-linha"><span>&#128337;</span> {{ turma.horario }}</div>
+                                </div>
+                                <form method="post" action="{{ url_for('inscricao_unica') }}">
+                                    <input type="hidden" name="etapa" value="inicio">
+                                    <input type="hidden" name="opcao_id_inicio" value="{{ turma.id }}">
+                                    <button type="submit" class="cta-button turma-select-btn">QUERO ME INSCREVER &#8594;</button>
+                                </form>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    {% endif %}
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
 
-  {% elif etapa == "dados" %}
-    <h3>Seus Dados Pessoais</h3>
-    <form method="post" id="formDados">
-      <input type="hidden" name="etapa" value="dados">
-      <div class="form-group">
-        <label>Nome Completo *</label>
-        <input type="text" name="nome" value="{{ form.nome or '' }}" placeholder="Digite seu nome completo" required>
-      </div>
-      <div class="form-group">
-        <label>CPF *</label>
-        <input type="text" name="cpf" id="cpf" value="{{ form.cpf or '' }}" placeholder="000.000.000-00" maxlength="14" required>
-      </div>
-      <div class="form-group">
-        <label>Telefone (WhatsApp) *</label>
-        <input type="text" name="telefone" id="tel" value="{{ form.telefone or '' }}" placeholder="(00) 90000-0000" maxlength="15" required>
-      </div>
-      <div class="form-group">
-        <label>E-mail *</label>
-        <input type="email" name="email" value="{{ form.email or '' }}" placeholder="seuemail@gmail.com" required>
-      </div>
-      <div class="form-group">
-        <label>Bairro *</label>
-        <input type="text" name="bairro" value="{{ form.bairro or '' }}" placeholder="Nome do seu bairro" required>
-      </div>
-      <div class="form-group">
-        <label>Como conheceu o programa? *</label>
-        <select name="como_conheceu" required>
-          <option value="">Selecione...</option>
-          {% for op in como_conheceu_opcoes %}
-          <option value="{{ op }}" {{ 'selected' if form.como_conheceu==op else '' }}>{{ op }}</option>
-          {% endfor %}
-        </select>
-      </div>
-      <div class="btn-row">
-        <a href="{{ url_for('inicio') }}" class="btn btn-secondary">← Voltar</a>
-        <button type="submit" class="btn btn-primary">Próximo →</button>
-      </div>
-    </form>
+        {% elif etapa == "dados" %}
+        <div class="wizard-panel">
+            <div class="step-card">
+                <h2 class="panel-title">Dados pessoais</h2>
+                {% if erro %}<div class="error-banner">&#9888;&#65039; {{ erro }}</div>{% endif %}
+                <form method="post" action="{{ url_for('inscricao_unica') }}">
+                    <input type="hidden" name="etapa" value="dados">
+                    <div class="step-grid step-grid--stacked">
+                        <div class="form-group full"><label for="nome">Nome completo *</label><input type="text" id="nome" name="nome" maxlength="50" placeholder="Digite seu nome completo" value="{{ form.nome or '' }}"></div>
+                        <div class="form-group"><label for="cpf">CPF *</label><input type="text" id="cpf" name="cpf" maxlength="14" placeholder="000.000.000-00" value="{{ form.cpf or '' }}"></div>
+                        <div class="form-group"><label for="telefone">WhatsApp *</label><input type="text" id="telefone" name="telefone" maxlength="15" placeholder="(00) 00000-0000" value="{{ form.telefone or '' }}"></div>
+                        <div class="form-group"><label for="nascimento">Data de nascimento *</label><input type="text" id="nascimento" name="nascimento" maxlength="10" placeholder="dd/mm/aaaa" value="{{ form.nascimento or '' }}"></div>
+                        <div class="form-group"><label for="email">E-mail *</label><input type="email" id="email" name="email" maxlength="60" placeholder="seuemail@gmail.com" value="{{ form.email or '' }}"></div>
+                        <div class="form-group"><label for="cep">CEP *</label><input type="text" id="cep" name="cep" maxlength="9" placeholder="00000-000" value="{{ form.cep or '' }}"></div>
+                        <div class="form-group"><label for="bairro">Bairro *</label><input type="text" id="bairro" name="bairro" maxlength="40" placeholder="Nome do bairro" value="{{ form.bairro or '' }}"></div>
+                        <div class="form-group"><label for="genero">G&#234;nero *</label><select id="genero" name="genero"><option value="">Selecione</option><option value="Feminino" {{ 'selected' if form.genero=='Feminino' else '' }}>Feminino</option><option value="Masculino" {{ 'selected' if form.genero=='Masculino' else '' }}>Masculino</option><option value="Outro" {{ 'selected' if form.genero=='Outro' else '' }}>Outro</option><option value="Prefiro não dizer" {{ 'selected' if form.genero=='Prefiro não dizer' else '' }}>Prefiro n&#227;o dizer</option></select></div>
+                    </div>
+                    <div class="panel-actions">
+                        <button type="submit" name="voltar" value="1" class="secondary-button">&#8249; Voltar</button>
+                        <button type="submit" class="cta-button">Pr&#243;ximo &#8250;</button>
+                    </div>
+                </form>
+            </div>
+        </div>
 
-  {% elif etapa == "escolher" %}
-    <h3>Escolha seu Curso</h3>
-    <div class="alert-info">📌 Selecione uma das turmas disponíveis abaixo.</div>
-    <form method="post">
-      <input type="hidden" name="etapa" value="escolher">
-      {% for op in opcoes %}
-      <div class="opcao-card {{ 'selected' if form.opcao_id==op.id else '' }}" onclick="this.querySelector('input').checked=true;document.querySelectorAll('.opcao-card').forEach(c=>c.classList.remove('selected'));this.classList.add('selected');">
-        <input type="radio" name="opcao_id" value="{{ op.id }}" {{ 'checked' if form.opcao_id==op.id else '' }}>
-        <label>
-          <div class="opcao-titulo">{{ op.curso }} — {{ op.local }}</div>
-          <div class="opcao-detalhe">🗓 {{ op.dias_aula }} | ⏰ {{ op.horario }} | 📅 {{ op.data_inicio }} a {{ op.encerramento }}</div>
-          <div class="opcao-detalhe" style="margin-top:4px;">{{ op.endereco_curso }}</div>
-        </label>
-      </div>
-      {% endfor %}
-      <div class="btn-row">
-        <button type="submit" name="voltar" value="1" class="btn btn-secondary">← Voltar</button>
-        <button type="submit" class="btn btn-primary">Próximo →</button>
-      </div>
-    </form>
+        {% elif etapa == "escolher" %}
+        <div class="wizard-panel">
+            <div class="step-card">
+                <h2 class="panel-title">Escolha sua turma</h2>
+                <p class="panel-subtitle">Selecione uma das turmas dispon&#237;veis abaixo.</p>
+                {% if erro %}<div class="error-banner">&#9888;&#65039; {{ erro }}</div>{% endif %}
+                <form method="post" action="{{ url_for('inscricao_unica') }}">
+                    <input type="hidden" name="etapa" value="escolher">
+                    <div class="opcao-radio-group">
+                        {% for op in opcoes %}
+                        <div class="opcao-card {{ 'selected' if form.opcao_id==op.id else '' }}" onclick="this.querySelector('input').checked=true;document.querySelectorAll('.opcao-card').forEach(c=>c.classList.remove('selected'));this.classList.add('selected');">
+                            <input type="radio" name="opcao_id" value="{{ op.id }}" {{ 'checked' if form.opcao_id==op.id else '' }}>
+                            <label>
+                                <div class="opcao-titulo">{{ op.curso }} &mdash; {{ op.local }}</div>
+                                <div class="opcao-detalhe">&#128197; {{ op.dias_aula }} &nbsp;|&nbsp; &#9200; {{ op.horario }} &nbsp;|&nbsp; {{ op.data_inicio }} a {{ op.encerramento }}</div>
+                                <div class="opcao-detalhe" style="margin-top:4px;">{{ op.endereco_curso }}</div>
+                            </label>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    <div class="panel-actions">
+                        <button type="submit" name="voltar" value="1" class="secondary-button">&#8249; Voltar</button>
+                        <button type="submit" class="cta-button">Ir para revis&#227;o &#8250;</button>
+                    </div>
+                </form>
+            </div>
+        </div>
 
-  {% elif etapa == "revisao" %}
-    <h3>Revise suas Informações</h3>
-    <div class="alert-info">Confira os dados abaixo antes de confirmar sua inscrição.</div>
-    <div class="review-row"><span class="review-label">Nome</span><span class="review-value">{{ form.nome }}</span></div>
-    <div class="review-row"><span class="review-label">CPF</span><span class="review-value">{{ form.cpf }}</span></div>
-    <div class="review-row"><span class="review-label">Telefone</span><span class="review-value">{{ form.telefone }}</span></div>
-    <div class="review-row"><span class="review-label">E-mail</span><span class="review-value">{{ form.email }}</span></div>
-    <div class="review-row"><span class="review-label">Bairro</span><span class="review-value">{{ form.bairro }}</span></div>
-    <div class="review-row"><span class="review-label">Como conheceu</span><span class="review-value">{{ form.como_conheceu }}</span></div>
-    <div class="review-row"><span class="review-label">Curso</span><span class="review-value">{{ form.curso }}</span></div>
-    <div class="review-row"><span class="review-label">Local</span><span class="review-value">{{ form.local }}</span></div>
-    <div class="review-row"><span class="review-label">Turma</span><span class="review-value">{{ form.turma }}</span></div>
-    <div class="review-row"><span class="review-label">Dias</span><span class="review-value">{{ form.dias_aula }}</span></div>
-    <div class="review-row"><span class="review-label">Horário</span><span class="review-value">{{ form.horario }}</span></div>
-    <div class="review-row"><span class="review-label">Período</span><span class="review-value">{{ form.data_inicio }} a {{ form.encerramento }}</span></div>
-    <div class="review-row"><span class="review-label">Endereço</span><span class="review-value">{{ form.endereco_curso }}</span></div>
-    <form method="post">
-      <input type="hidden" name="etapa" value="revisao">
-      <div class="btn-row">
-        <button type="submit" name="voltar" value="1" class="btn btn-secondary">← Voltar</button>
-        <button type="submit" class="btn btn-primary">✅ Confirmar Inscrição</button>
-      </div>
-    </form>
-  {% endif %}
-  </div>
-</div>
-<script>
-  function mascara(el, fn) { el.addEventListener('input', function() { this.value = fn(this.value); }); }
-  function cpfMask(v) {
-    v = v.replace(/\D/g,'');
-    if(v.length>3)  v = v.slice(0,3)+'.'+v.slice(3);
-    if(v.length>7)  v = v.slice(0,7)+'.'+v.slice(7);
-    if(v.length>11) v = v.slice(0,11)+'-'+v.slice(11);
-    return v.slice(0,14);
-  }
-  function telMask(v) {
-    v = v.replace(/\D/g,'');
-    if(v.length>2) v = '('+v.slice(0,2)+') '+v.slice(2);
-    if(v.length>10) v = v.slice(0,10)+'-'+v.slice(10);
-    return v.slice(0,15);
-  }
-  var cpfEl = document.getElementById('cpf');
-  var telEl = document.getElementById('tel');
-  if(cpfEl) mascara(cpfEl, cpfMask);
-  if(telEl) mascara(telEl, telMask);
-</script>
+        {% elif etapa == "revisao" %}
+        <div class="wizard-panel">
+            <div class="step-card">
+                <h2 class="panel-title">Revise antes de finalizar</h2>
+                <p class="panel-subtitle">Confira os dados preenchidos e confirme sua participa&#231;&#227;o.</p>
+                {% if erro %}<div class="error-banner">&#9888;&#65039; {{ erro }}</div>{% endif %}
+                <div class="review-layout">
+                    <div class="review-box"><div class="review-title">Dados pessoais</div><div class="review-list">
+                        <div class="review-item"><strong>Nome</strong><span>{{ form.nome }}</span></div>
+                        <div class="review-item"><strong>CPF</strong><span>{{ form.cpf }}</span></div>
+                        <div class="review-item"><strong>Nascimento</strong><span>{{ form.nascimento }}</span></div>
+                        <div class="review-item"><strong>G&#234;nero</strong><span>{{ form.genero }}</span></div>
+                        <div class="review-item"><strong>WhatsApp</strong><span>{{ form.telefone }}</span></div>
+                        <div class="review-item"><strong>CEP</strong><span>{{ form.cep }}</span></div>
+                        <div class="review-item"><strong>Bairro</strong><span>{{ form.bairro }}</span></div>
+                        <div class="review-item"><strong>E-mail</strong><span>{{ form.email }}</span></div>
+                    </div></div>
+                    <div class="review-box"><div class="review-title">Informa&#231;&#245;es do curso</div><div class="review-list">
+                        <div class="review-item"><strong>Curso</strong><span>{{ form.curso }}</span></div>
+                        <div class="review-item"><strong>Local</strong><span>{{ form.local }}</span></div>
+                        <div class="review-item"><strong>Dia</strong><span>{{ form.dias_aula }}</span></div>
+                        <div class="review-item"><strong>Hor&#225;rio</strong><span>{{ form.horario }}</span></div>
+                        <div class="review-item"><strong>In&#237;cio</strong><span>{{ form.data_inicio }}</span></div>
+                        <div class="review-item"><strong>Encerramento</strong><span>{{ form.encerramento }}</span></div>
+                        <div class="review-item"><strong>Endere&#231;o</strong><span>{{ form.endereco_curso }}</span></div>
+                    </div></div>
+                    <div class="review-box full">
+                        <div class="form-group"><label for="como_conheceu">Como conheceu (opcional)</label><select id="como_conheceu" name="como_conheceu_tmp" form="form-revisao"><option value="">Selecione...</option>{% for op in como_conheceu_opcoes %}<option value="{{ op }}" {{ 'selected' if form.como_conheceu==op else '' }}>{{ op }}</option>{% endfor %}</select></div>
+                    </div>
+                    <div class="review-box full">
+                        <div class="elegibilidade-nota"><strong>Elegibilidade:</strong> Este curso &#233; destinado a pessoas com 16 anos ou mais.</div>
+                        <label class="review-check" for="confirma_termos">
+                            <input type="checkbox" id="confirma_termos" name="confirma_termos_tmp" value="sim" form="form-revisao">
+                            <span>Confirmo que tenho 16 anos ou mais e tenho interesse em participar do curso selecionado.<br>Todas as informa&#231;&#245;es s&#227;o verdadeiras e estou de acordo com os termos de participa&#231;&#227;o.<br>Autorizo o uso dos meus dados para inscri&#231;&#227;o e contato relacionado ao curso.</span>
+                        </label>
+                        <div class="review-declaracao" style="margin-top:10px;"><strong>Ao confirmar voc&#234; declara que:</strong><ul><li>O curso &#233; totalmente gratuito</li><li>Os dados ser&#227;o usados apenas para inscri&#231;&#227;o</li></ul></div>
+                    </div>
+                </div>
+                <form method="post" action="{{ url_for('inscricao_unica') }}" id="form-revisao">
+                    <input type="hidden" name="etapa" value="revisao">
+                    <div class="panel-actions">
+                        <button type="submit" name="voltar" value="1" class="secondary-button">&#8249; Voltar</button>
+                        <button type="submit" class="submit-button">Finalizar inscri&#231;&#227;o &#10003;</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+        {% endif %}
+
+        </div><!-- .wizard-shell -->
+    </div><!-- .wizard-page -->
+    </main>
+    <script>
+        function toggleAccordion(cursoId) {
+            var item = document.getElementById('accordion-' + cursoId);
+            var panel = document.getElementById('panel-' + cursoId);
+            var chevron = document.getElementById('chevron-' + cursoId);
+            var isOpen = item.classList.contains('aberto');
+            document.querySelectorAll('.accordion-item.aberto').forEach(function(i) { i.classList.remove('aberto'); });
+            if (!isOpen) { item.classList.add('aberto'); }
+        }
+        function cpfMask(v) {
+            v = v.replace(/\D/g,'');
+            if(v.length>3) v = v.slice(0,3)+'.'+v.slice(3);
+            if(v.length>7) v = v.slice(0,7)+'.'+v.slice(7);
+            if(v.length>11) v = v.slice(0,11)+'-'+v.slice(11);
+            return v.slice(0,14);
+        }
+        function telMask(v) {
+            v = v.replace(/\D/g,'');
+            if(v.length>2) v = '('+v.slice(0,2)+') '+v.slice(2);
+            if(v.length>9) v = v.slice(0,10)+'-'+v.slice(10);
+            return v.slice(0,15);
+        }
+        function nascMask(v) {
+            v = v.replace(/\D/g,'');
+            if(v.length>2) v = v.slice(0,2)+'/'+v.slice(2);
+            if(v.length>5) v = v.slice(0,5)+'/'+v.slice(5);
+            return v.slice(0,10);
+        }
+        function cepMask(v) {
+            v = v.replace(/\D/g,'');
+            if(v.length>5) v = v.slice(0,5)+'-'+v.slice(5);
+            return v.slice(0,9);
+        }
+        function mascara(id, fn) {
+            var el = document.getElementById(id);
+            if(el) el.addEventListener('input', function() { this.value = fn(this.value); });
+        }
+        mascara('cpf', cpfMask);
+        mascara('telefone', telMask);
+        mascara('nascimento', nascMask);
+        mascara('cep', cepMask);
+    </script>
 </body>
 </html>
 """
 
-TEMPLATE_CONFIRMACAO = """
+TEMPLATE_CONFIRMACAO = r"""
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Inscrição Confirmada!</title>
-<style>
-  :root { --cor-principal: #8b0000; }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: 'Segoe UI', sans-serif; background: #f5f5f5; min-height: 100vh; display: flex; flex-direction: column; }
-  .header { background: var(--cor-principal); color: white; padding: 20px; text-align: center; }
-  .header h1 { font-size: 1.3rem; }
-  .container { max-width: 600px; margin: 40px auto; padding: 0 16px; flex: 1; }
-  .card { background: white; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); padding: 32px; text-align: center; }
-  .icone-sucesso { font-size: 4rem; margin-bottom: 16px; }
-  .card h2 { color: #2d6a4f; font-size: 1.6rem; margin-bottom: 10px; }
-  .card p  { color: #555; margin-bottom: 8px; font-size: 0.95rem; }
-  .protocolo { background: #f0f9f0; border: 1px solid #c3e6cb; border-radius: 8px; padding: 14px; margin: 20px 0; }
-  .protocolo strong { font-size: 1.1rem; color: #2d6a4f; }
-  .info-box { background: #fff8e1; border: 1px solid #ffe082; border-radius: 8px; padding: 14px; margin: 16px 0; text-align: left; font-size: 0.88rem; color: #555; }
-  .info-box p { margin-bottom: 6px; }
-  .review-row { display: flex; padding: 8px 0; border-bottom: 1px solid #f0f0f0; gap: 10px; text-align: left; }
-  .review-label { font-weight: 600; color: #666; min-width: 110px; font-size: 0.85rem; }
-  .review-value { color: #333; font-size: 0.9rem; flex: 1; }
-  .btn-share { display: inline-block; background: #25D366; color: white; padding: 12px 24px; border-radius: 8px; text-decoration: none; font-weight: 600; margin-top: 20px; font-size: 0.95rem; }
-  .btn-share:hover { background: #1ebe5d; }
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Inscri&#231;&#227;o confirmada | Qualifica&#231;&#227;o Profissional Fortaleza</title>
+    <meta name="robots" content="noindex, nofollow">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --background: 0 0% 97%;
+            --foreground: 215 25% 15%;
+            --card: 0 0% 100%;
+            --primary: 0 100% 27%;
+            --primary-light: 0 80% 40%;
+            --primary-foreground: 0 0% 100%;
+            --secondary: 0 10% 95%;
+            --accent: 0 60% 95%;
+            --muted-foreground: 215 16% 47%;
+            --success: 142 71% 45%;
+            --border: 0 10% 88%;
+            --radius: 1rem;
+            --gradient-primary: linear-gradient(135deg, hsl(0 100% 27%) 0%, hsl(0 80% 40%) 100%);
+            --gradient-soft: linear-gradient(180deg, hsl(0 0% 97%) 0%, hsl(0 10% 95%) 100%);
+            --shadow-soft: 0 4px 6px rgba(139,0,0,.05);
+            --shadow-md: 0 8px 16px rgba(139,0,0,.10);
+            --shadow-hover: 0 8px 24px rgba(139,0,0,.12);
+        }
+        html { overflow-x: hidden; }
+        body { min-height:100vh; margin:0; width:100%; max-width:100%; overflow-x:hidden; background: var(--gradient-soft); font-family:'Inter',Arial,sans-serif; color: hsl(var(--foreground)); }
+        .main-header { position: fixed; top:0; left:0; right:0; z-index:50; border-bottom:1px solid hsl(var(--border)); background:hsl(var(--card) / 0.95); backdrop-filter: blur(8px); box-shadow: var(--shadow-soft); }
+        .header-inner { display:flex; align-items:center; justify-content:center; gap:16px; padding:10px 16px; }
+        .header-inner img { height:44px; object-fit:contain; }
+        .header-title { text-align:left; }
+        .header-title .brand { margin:0; font-size:0.85rem; font-weight:800; color:hsl(var(--primary)); line-height:1.2; }
+        .header-title .sub { margin:0; font-size:0.7rem; color:hsl(var(--muted-foreground)); }
+        .confirm-page { width:min(560px,calc(100% - 16px)); margin:0 auto; padding:92px 0 32px; text-align:center; }
+        .confirm-card { background:hsl(var(--card)); border-radius:calc(var(--radius) * 1.25); box-shadow: var(--shadow-hover); padding:28px 20px; text-align:center; }
+        .checkmark-circle { width:64px; height:64px; margin:0 auto 16px; border-radius:999px; background:hsl(var(--success) / 0.12); display:flex; align-items:center; justify-content:center; }
+        .checkmark-circle svg { width:36px; height:36px; stroke:hsl(var(--success)); fill:none; }
+        .confirm-card h1 { margin:0 0 6px; color:hsl(var(--foreground)); font-weight:800; font-size:clamp(1.5rem,4vw,1.9rem); }
+        .confirm-lead { margin:0; color:hsl(var(--muted-foreground)); font-size:0.92rem; }
+        .confirm-note { margin:14px auto 0; color:hsl(var(--muted-foreground)); font-size:0.88rem; max-width:420px; }
+        .protocol-badge { display:inline-flex; flex-direction:column; gap:2px; margin:16px auto 0; padding:10px 20px; border-radius:var(--radius); background:hsl(var(--accent)); }
+        .protocol-badge .label { font-size:0.72rem; font-weight:700; color:hsl(var(--primary)); text-transform:uppercase; letter-spacing:0.04em; }
+        .protocol-badge .value { font-size:1.1rem; font-weight:900; color:hsl(var(--primary)); letter-spacing:0.06em; }
+        .review-list { display:grid; gap:6px; margin:16px 0 0; text-align:left; }
+        .review-item { display:grid; grid-template-columns:auto 1fr; align-items:center; column-gap:8px; padding:7px 9px; border-radius:0.65rem; background:hsl(var(--accent)); text-align:left; }
+        .review-item strong { color:hsl(var(--primary)); font-size:0.88rem; white-space:nowrap; }
+        .review-item strong::after { content:':'; }
+        .review-item span { color:hsl(var(--foreground)); font-size:0.94rem; word-break:break-word; text-align:left; }
+        .actions { display:flex; flex-direction:column; gap:10px; margin-top:20px; }
+        .action-button { display:flex; align-items:center; justify-content:center; gap:8px; min-height:46px; padding:10px 16px; border-radius:999px; text-decoration:none; font-weight:700; font-size:0.95rem; transition:transform 0.16s ease, filter 0.16s ease; }
+        .action-button.primary { background: var(--gradient-primary); color:hsl(var(--primary-foreground)); }
+        .action-button.primary:hover { filter:brightness(1.1); }
+        .action-button.secondary { background:hsl(var(--card)); color:hsl(var(--foreground)); border:1.5px solid hsl(var(--border)); }
+        .action-button:hover { transform:scale(1.02); }
+        .info-card { margin-top:16px; text-align:left; background:hsl(var(--card)); border-radius:calc(var(--radius) * 1.1); box-shadow: var(--shadow-soft); padding:16px 18px; }
+        .info-card h3 { margin:0 0 10px; color:hsl(var(--foreground)); font-size:0.95rem; font-weight:800; }
+        .info-card ol, .info-card ul { margin:0; padding-left:18px; color:hsl(var(--muted-foreground)); font-size:0.86rem; line-height:1.6; }
+        .info-card.muted { background:hsl(var(--secondary) / 0.6); box-shadow:none; }
+        @media (max-width:640px) {
+            html,body{width:100%!important;max-width:100%!important;overflow-x:hidden!important;}body*{min-width:0;}
+            .header-inner{padding:8px 12px;gap:10px;} .header-inner img{height:36px;}
+            .confirm-page{width:calc(100% - 8px)!important;max-width:100%!important;padding:76px 0 20px;}
+            .confirm-card{width:100%!important;max-width:100%!important;padding:20px 14px;}
+            img,svg{max-width:100%!important;height:auto!important;}
+        }
+    </style>
 </head>
 <body>
-<div class="header"><h1>Programa de Qualificação Profissional</h1></div>
-<div class="container">
-  <div class="card">
-    <div class="icone-sucesso">🎉</div>
-    <h2>Inscrição Confirmada!</h2>
-    <p>Sua inscrição foi realizada com sucesso.</p>
-    <div class="protocolo">
-      <p style="font-size:0.85rem;color:#666;margin-bottom:4px;">Número do Protocolo:</p>
-      <strong>{{ protocolo }}</strong>
+    <header class="main-header">
+        <div class="header-inner">
+            <img src="/static/logo-prefeitura.png" alt="Prefeitura de Fortaleza" loading="eager">
+            <div class="header-title">
+                <p class="brand">QUALIFICAÇÃO PROFISSIONAL</p>
+                <p class="sub">Prefeitura de Fortaleza &bull; SMTE</p>
+            </div>
+        </div>
+    </header>
+    <main>
+    <div class="confirm-page">
+        <div class="confirm-card">
+            <div class="checkmark-circle"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/></svg></div>
+            <h1>Inscri&#231;&#227;o realizada! &#127881;</h1>
+            <p class="confirm-lead">Sua vaga foi garantida no Programa de Qualifica&#231;&#227;o Profissional!</p>
+            <p class="confirm-note">Em breve entraremos em contato via WhatsApp com mais informa&#231;&#245;es.</p>
+            <div class="protocol-badge">
+                <span class="label">N&#250;mero de protocolo</span>
+                <span class="value">{{ protocolo }}</span>
+            </div>
+            <div class="review-list">
+                <div class="review-item"><strong>Nome</strong><span>{{ nome }}</span></div>
+                <div class="review-item"><strong>Curso</strong><span>{{ curso }}</span></div>
+                <div class="review-item"><strong>Local</strong><span>{{ local }}</span></div>
+                <div class="review-item"><strong>Dias</strong><span>{{ dias_aula }}</span></div>
+                <div class="review-item"><strong>Hor&#225;rio</strong><span>{{ horario }}</span></div>
+                <div class="review-item"><strong>Per&#237;odo</strong><span>{{ data_inicio }} a {{ encerramento }}</span></div>
+                <div class="review-item"><strong>Endere&#231;o</strong><span>{{ endereco_curso }}</span></div>
+            </div>
+            <div class="actions">
+                <a class="action-button secondary" href="{{ whatsapp_url }}" target="_blank" rel="noopener noreferrer">&#128172; Compartilhar no WhatsApp</a>
+                <a class="action-button primary" href="{{ url_for('inicio') }}">&#127968; Voltar ao In&#237;cio</a>
+            </div>
+        </div>
+        <div class="info-card muted">
+            <h3>Pr&#243;ximos Passos:</h3>
+            <ol>
+                <li>Aguarde nosso contato via WhatsApp</li>
+                <li>Prepare RG, CPF e comprovante de resid&#234;ncia</li>
+                <li>Compare&#231;a no primeiro dia de aula no local indicado</li>
+                <li>N&#227;o se esque&#231;a de levar documento com foto!</li>
+            </ol>
+        </div>
     </div>
-    <div class="info-box">
-      <p>📌 <strong>Guarde seu número de protocolo</strong> para acompanhamento.</p>
-      <p>📞 Em caso de dúvidas, entre em contato com a unidade do curso.</p>
-    </div>
-    <div style="text-align:left;">
-      <div class="review-row"><span class="review-label">Nome</span><span class="review-value">{{ nome }}</span></div>
-      <div class="review-row"><span class="review-label">Curso</span><span class="review-value">{{ curso }}</span></div>
-      <div class="review-row"><span class="review-label">Local</span><span class="review-value">{{ local }}</span></div>
-      <div class="review-row"><span class="review-label">Turma</span><span class="review-value">{{ turma }}</span></div>
-      <div class="review-row"><span class="review-label">Dias</span><span class="review-value">{{ dias_aula }}</span></div>
-      <div class="review-row"><span class="review-label">Horário</span><span class="review-value">{{ horario }}</span></div>
-      <div class="review-row"><span class="review-label">Período</span><span class="review-value">{{ data_inicio }} a {{ encerramento }}</span></div>
-      <div class="review-row"><span class="review-label">Endereço</span><span class="review-value">{{ endereco_curso }}</span></div>
-    </div>
-    <a href="{{ whatsapp_url }}" target="_blank" class="btn-share">📲 Compartilhar no WhatsApp</a>
-  </div>
-</div>
+    </main>
 </body>
 </html>
 """
@@ -661,6 +904,24 @@ def validar_email(email):
         return "Use um e-mail Gmail, Hotmail, Outlook ou Yahoo."
     return None
 
+def validar_nascimento(nascimento):
+    try:
+        dn = datetime.strptime(nascimento or "", "%d/%m/%Y")
+    except ValueError:
+        return "Data de nascimento inválida. Use o formato dd/mm/aaaa."
+    hoje = datetime.today()
+    idade = hoje.year - dn.year
+    if (hoje.month, hoje.day) < (dn.month, dn.day):
+        idade -= 1
+    if idade < 16 or idade > 90:
+        return "Idade permitida: de 16 até 90 anos."
+    return None
+
+def validar_cep(cep):
+    if not re.fullmatch(r"\d{5}-\d{3}", cep or ""):
+        return "CEP inválido. Formato: 00000-000."
+    return None
+
 def validar_dados_pessoais(form):
     erros = []
     e = validar_nome(form.get("nome", ""))
@@ -669,12 +930,16 @@ def validar_dados_pessoais(form):
     if e: erros.append(e)
     e = validar_telefone(form.get("telefone", ""))
     if e: erros.append(e)
+    e = validar_nascimento(form.get("nascimento", ""))
+    if e: erros.append(e)
     e = validar_email(form.get("email", ""))
+    if e: erros.append(e)
+    e = validar_cep(form.get("cep", ""))
     if e: erros.append(e)
     if not form.get("bairro", "").strip():
         erros.append("Informe seu bairro.")
-    if not form.get("como_conheceu", ""):
-        erros.append("Informe como conheceu o programa.")
+    if not form.get("genero", ""):
+        erros.append("Selecione o gênero.")
     return erros
 
 @app.route("/", methods=["GET"])
@@ -702,6 +967,14 @@ def inscricao_unica():
 
     # ── VOLTAR ──────────────────────────────────────────────
     if request.form.get("voltar"):
+        if etapa_atual == "dados":
+            return render_template_string(
+                TEMPLATE_WIZARD, etapa="inicio", progresso=5,
+                form=form_data, erro=None,
+                opcoes=COURSE_OPTIONS,
+                como_conheceu_opcoes=COMO_CONHECEU_OPCOES,
+                cursos_ativos=ACTIVE_COURSE_CATALOG,
+            )
         if etapa_atual == "escolher":
             return render_template_string(
                 TEMPLATE_WIZARD, etapa="dados", progresso=35,
@@ -719,8 +992,13 @@ def inscricao_unica():
                 cursos_ativos=ACTIVE_COURSE_CATALOG,
             )
 
-    # ── ETAPA: INICIO ────────────────────────────────────────
+    # ── ETAPA: INICIO (turma selecionada pelo accordion) ──────
     if etapa_atual == "inicio":
+        opcao_id_inicio = request.form.get("opcao_id_inicio", "").strip()
+        if opcao_id_inicio:
+            form_data["opcao_id"] = opcao_id_inicio
+            fill_form_data_from_selection(form_data)
+            session["form_data"] = form_data
         return render_template_string(
             TEMPLATE_WIZARD, etapa="dados", progresso=35,
             form=form_data, erro=None,
@@ -731,7 +1009,7 @@ def inscricao_unica():
 
     # ── ETAPA: DADOS PESSOAIS ────────────────────────────────
     if etapa_atual == "dados":
-        for campo in ("nome","cpf","telefone","email","bairro","como_conheceu"):
+        for campo in ("nome","cpf","telefone","nascimento","email","cep","bairro","genero"):
             form_data[campo] = request.form.get(campo, "").strip()
         erros = validar_dados_pessoais(form_data)
         if erros:
@@ -777,6 +1055,7 @@ def inscricao_unica():
 
     # ── ETAPA: REVISAO / CONFIRMAR ───────────────────────────
     if etapa_atual == "revisao":
+        form_data["como_conheceu"] = request.form.get("como_conheceu_tmp", "").strip()
         fill_form_data_from_selection(form_data)
         agora     = datetime.now(timezone.utc)
         protocolo = agora.strftime("%Y%m%d%H%M%S") + "-" + str(uuid.uuid4())[:6].upper()
@@ -790,7 +1069,10 @@ def inscricao_unica():
             cpf_limpo,
             tel_limpo,
             form_data.get("email", ""),
+            form_data.get("nascimento", ""),
+            form_data.get("cep", ""),
             form_data.get("bairro", ""),
+            form_data.get("genero", ""),
             form_data.get("como_conheceu", ""),
             form_data.get("curso", ""),
             form_data.get("local", ""),
