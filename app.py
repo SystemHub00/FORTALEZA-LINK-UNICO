@@ -504,6 +504,7 @@ TEMPLATE_WIZARD = r"""
                 <p class="brand">QUALIFICAÇÃO PROFISSIONAL</p>
                 <p class="sub">Prefeitura de Fortaleza &bull; SMTE</p>
             </div>
+            <img src="/static/logoprojeto.jpeg" alt="Logo do Projeto" loading="eager">
         </div>
     </header>
     <main>
@@ -826,6 +827,7 @@ TEMPLATE_CONFIRMACAO = r"""
                 <p class="brand">QUALIFICAÇÃO PROFISSIONAL</p>
                 <p class="sub">Prefeitura de Fortaleza &bull; SMTE</p>
             </div>
+            <img src="/static/logoprojeto.jpeg" alt="Logo do Projeto" loading="eager">
         </div>
     </header>
     <main>
