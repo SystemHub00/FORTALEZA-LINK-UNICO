@@ -55,6 +55,7 @@ LOCAL_OPTIONS = [
     {"id": "36", "nome": "ATELIÊ BARRA DO CEARÁ"},
     {"id": "37", "nome": "ATELIÊ CANIDEZINHO (CENTRO CULTURAL)"},
     {"id": "38", "nome": "CRAS DA SERRINHA"},
+    {"id": "39", "nome": "CENTRO DE REFERÊNCIA DO EMPREENDEDOR (CRE) DE MESSEJANA"},
 ]
 COURSE_CATALOG = [
     {"id": "1",  "nome": "INTELIGÊNCIA ARTIFICIAL"},
@@ -101,6 +102,7 @@ ADDRESS_OPTIONS = {
     "36": "📍Avenida Presidente Castelo Branco, nº 6417, bairro Barra do Ceará - Fortaleza, CE - CEP.: 60334-105",
     "37": "📍Avenida General Osório de Paiva, nº 6061, bairro Canindezinho - Fortaleza, CE - CEP.: 60731-335",
     "38": "📍Rua Inácio Parente, nº 100, bairro Serrinha - Fortaleza, CE - CEP.: 60741-280",
+    "39": "📍Rua Dr. Pergentino Maia, nº 379, bairro Messejana - Fortaleza, CE - CEP.: 60840-045",
 }
 # Turmas finalizadas removidas em 06/10/2026:
 # 26/INAT-004, 26/MARK-006, 26/RECP-001, 26/SOMD-008, 26/MNCR-010
@@ -159,6 +161,8 @@ ADDRESS_OPTIONS = {
 # 26/EXTC-007 - Extensão de Cílios (SINE MUNICIPAL ALDEOTA)
 # 26/INAT-009 - Inteligência Artificial (SINE MUNICIPAL MARAPONGA)
 # Turmas adicionadas em 16/11/2026:
+# Turmas adicionadas em 23/11/2026:
+# 26/MNCR-013 - Manicure (CENTRO DE REFERÊNCIA DO EMPREENDEDOR (CRE) DE MESSEJANA)
 TURMA_OPTIONS = [
     # OPÇÃO 1 — PEDICURE
     {"id": "1", "curso_id": "15", "local_id": "28", "turma_codigo": "26/PEDI-004",
@@ -209,6 +213,11 @@ TURMA_OPTIONS = [
     {"id": "22", "curso_id": "12", "local_id": "38", "turma_codigo": "26/COST-016",
      "dias_aula": "Segunda a Sexta", "horario": "13h até 17h", "vagas": 30,
      "data_inicio": "03/12/2026", "encerramento": "18/12/2026", "endereco_id": "38"},
+    # ── Turmas adicionadas em 23/11/2026 ──
+    # OPÇÃO 23 — MANICURE
+    {"id": "23", "curso_id": "6", "local_id": "39", "turma_codigo": "26/MNCR-013",
+     "dias_aula": "Segunda a Sexta", "horario": "08h até 12h", "vagas": 30,
+     "data_inicio": "07/12/2026", "encerramento": "11/12/2026", "endereco_id": "39"},
 ]
 COMO_CONHECEU_OPCOES = ["Facebook", "Instagram", "Whatsapp", "Outros"]
 def build_course_options():
