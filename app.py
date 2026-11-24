@@ -1057,24 +1057,25 @@ def inscricao_unica():
         cpf_limpo  = re.sub(r'\D', '', form_data.get("cpf", ""))
         tel_limpo  = re.sub(r'\D', '', form_data.get("telefone", ""))
         dados = [
-            protocolo,
-            agora.strftime("%d/%m/%Y %H:%M:%S"),
-            form_data.get("nome", ""),
-            cpf_limpo,
-            tel_limpo,
-            form_data.get("email", ""),
-            form_data.get("nascimento", ""),
-            form_data.get("cep", ""),
-            form_data.get("bairro", ""),
-            form_data.get("genero", ""),
-            form_data.get("como_conheceu", ""),
-            form_data.get("curso", ""),
-            form_data.get("local", ""),
-            form_data.get("turma", ""),
-            form_data.get("dias_aula", ""),
-            form_data.get("horario", ""),
-            form_data.get("data_inicio", ""),
-            form_data.get("encerramento", ""),
+            agora.strftime("%d/%m/%Y %H:%M:%S"),  # 1. Data
+            protocolo,                             # 2. Protocolo
+            form_data.get("nome", ""),             # 3. Nome
+            form_data.get("genero", ""),           # 4. Gênero
+            cpf_limpo,                             # 5. CPF
+            form_data.get("nascimento", ""),       # 6. Nascimento
+            tel_limpo,                             # 7. Whatsapp
+            form_data.get("email", ""),            # 8. Email
+            form_data.get("cep", ""),              # 9. CEP
+            form_data.get("bairro", ""),           # 10. Bairro
+            form_data.get("local", ""),            # 11. Local do Curso
+            form_data.get("curso", ""),            # 12. Curso
+            form_data.get("turma", ""),            # 13. Turma
+            form_data.get("dias_aula", ""),        # 14. Dias de Aula
+            form_data.get("horario", ""),          # 15. Horário
+            form_data.get("data_inicio", ""),      # 16. Data de Início
+            form_data.get("encerramento", ""),     # 17. Encerramento
+            form_data.get("endereco_curso", ""),   # 18. Endereço do Curso
+            form_data.get("como_conheceu", ""),    # 19. Como Conheceu
         ]
         session["confirmacao"] = {
             "protocolo":     protocolo,
