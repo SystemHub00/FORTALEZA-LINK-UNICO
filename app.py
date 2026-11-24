@@ -163,15 +163,19 @@ ADDRESS_OPTIONS = {
 # Turmas adicionadas em 16/11/2026:
 # Turmas adicionadas em 23/11/2026:
 # 26/MNCR-013 - Manicure (CENTRO DE REFERÊNCIA DO EMPREENDEDOR (CRE) DE MESSEJANA)
+# Turmas removidas em 24/11/2026:
+# 26/DSBR-014 - Designer de Sobrancelhas (SINE MUNICIPAL PARQUELÂNDIA) — enc. 04/12/2026
+# 26/DSUN-008 - Designer de Unhas (CRE BOM JARDIM) — enc. 11/12/2026
+# 26/COST-011 - Costura (ATELIÊ CANIDEZINHO) — enc. 18/12/2026
+# 26/COST-013 - Costura (ATELIÊ CONJUNTO PALMEIRAS) — enc. 18/12/2026
+# 26/COST-014 - Costura (CRAS DA SERRINHA) — enc. 18/12/2026
+# 26/COST-015 - Costura (ATELIÊ CONJUNTO CEARÁ) — enc. 18/12/2026
+# 26/COST-016 - Costura (CRAS DA SERRINHA) — enc. 18/12/2026
 TURMA_OPTIONS = [
     # OPÇÃO 1 — PEDICURE
     {"id": "1", "curso_id": "15", "local_id": "28", "turma_codigo": "26/PEDI-004",
      "dias_aula": "Segunda a Sexta", "horario": "13h até 17h", "vagas": 20,
      "data_inicio": "30/11/2026", "encerramento": "04/12/2026", "endereco_id": "28"},
-    # OPÇÃO 2 — DESIGNER DE SOBRANCELHAS (dias alterados em 19/11/2026)
-    {"id": "2", "curso_id": "11", "local_id": "29", "turma_codigo": "26/DSBR-014",
-     "dias_aula": "Segunda a Sexta", "horario": "13h30 até 16h30", "vagas": 30,
-     "data_inicio": "30/11/2026", "encerramento": "04/12/2026", "endereco_id": "29"},
     # OPÇÃO 5 — MARKETING DIGITAL
     {"id": "5", "curso_id": "2", "local_id": "33", "turma_codigo": "26/MARK-011",
      "dias_aula": "Terça e Quinta", "horario": "13h até 17h", "vagas": 30,
@@ -184,35 +188,10 @@ TURMA_OPTIONS = [
     {"id": "7", "curso_id": "8", "local_id": "32", "turma_codigo": "26/SOMD-011",
      "dias_aula": "Terça e Quinta", "horario": "09h até 12h", "vagas": 30,
      "data_inicio": "01/12/2026", "encerramento": "15/12/2026", "endereco_id": "32"},
-    # OPÇÃO 8 — DESIGNER DE UNHAS
-    {"id": "8", "curso_id": "4", "local_id": "28", "turma_codigo": "26/DSUN-008",
-     "dias_aula": "Segunda a Sexta", "horario": "13h até 17h", "vagas": 30,
-     "data_inicio": "07/12/2026", "encerramento": "11/12/2026", "endereco_id": "28"},
     # OPÇÃO 9 — DESIGNER DE SOBRANCELHAS
     {"id": "9", "curso_id": "11", "local_id": "28", "turma_codigo": "26/DSBR-015",
      "dias_aula": "Segunda a Sexta", "horario": "13h até 17h", "vagas": 30,
      "data_inicio": "14/12/2026", "encerramento": "18/12/2026", "endereco_id": "28"},
-    # ── Turmas adicionadas em 19/11/2026 ──
-    # OPÇÃO 17 — COSTURA
-    {"id": "17", "curso_id": "12", "local_id": "37", "turma_codigo": "26/COST-011",
-     "dias_aula": "Terça a Sexta", "horario": "08h até 12h", "vagas": 30,
-     "data_inicio": "01/12/2026", "encerramento": "18/12/2026", "endereco_id": "37"},
-    # OPÇÃO 19 — COSTURA
-    {"id": "19", "curso_id": "12", "local_id": "35", "turma_codigo": "26/COST-013",
-     "dias_aula": "Segunda a Sexta", "horario": "13h até 17h", "vagas": 30,
-     "data_inicio": "03/12/2026", "encerramento": "18/12/2026", "endereco_id": "35"},
-    # OPÇÃO 20 — COSTURA
-    {"id": "20", "curso_id": "12", "local_id": "38", "turma_codigo": "26/COST-014",
-     "dias_aula": "Segunda a Sexta", "horario": "08h até 12h", "vagas": 30,
-     "data_inicio": "03/12/2026", "encerramento": "18/12/2026", "endereco_id": "38"},
-    # OPÇÃO 21 — COSTURA
-    {"id": "21", "curso_id": "12", "local_id": "34", "turma_codigo": "26/COST-015",
-     "dias_aula": "Segunda a Sexta", "horario": "13h até 17h", "vagas": 30,
-     "data_inicio": "03/12/2026", "encerramento": "18/12/2026", "endereco_id": "34"},
-    # OPÇÃO 22 — COSTURA
-    {"id": "22", "curso_id": "12", "local_id": "38", "turma_codigo": "26/COST-016",
-     "dias_aula": "Segunda a Sexta", "horario": "13h até 17h", "vagas": 30,
-     "data_inicio": "03/12/2026", "encerramento": "18/12/2026", "endereco_id": "38"},
     # ── Turmas adicionadas em 23/11/2026 ──
     # OPÇÃO 23 — MANICURE
     {"id": "23", "curso_id": "6", "local_id": "39", "turma_codigo": "26/MNCR-013",
