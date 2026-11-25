@@ -300,7 +300,7 @@ def send_registration_to_supabase(form_data):
     return requests.post(SUPABASE_URL, json=payload, headers=headers, timeout=(5, 15))
 
 def processar_inscricao_em_segundo_plano(dados, form_data):
-    protocolo = dados[0]
+    protocolo = dados[1]  # dados[0] = Data, dados[1] = Protocolo
     try:
         _com_tentativas("Planilha", lambda: append_to_sheet(dados))
         print(f"[Planilha] inscricao {protocolo} salva", flush=True)
