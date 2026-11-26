@@ -300,7 +300,7 @@ def send_registration_to_supabase(form_data):
     return requests.post(SUPABASE_URL, json=payload, headers=headers, timeout=(5, 15))
 
 def processar_inscricao_em_segundo_plano(dados, form_data):
-    protocolo = dados[1]  # dados[0] = Data, dados[1] = Protocolo
+    protocolo = dados[0]  # dados[0] = Protocolo (gsheet_utils insere Data na col A automaticamente)
     try:
         _com_tentativas("Planilha", lambda: append_to_sheet(dados))
         print(f"[Planilha] inscricao {protocolo} salva", flush=True)
@@ -1035,26 +1035,27 @@ def inscricao_unica():
         form_data["protocolo"] = protocolo
         cpf_limpo  = re.sub(r'\D', '', form_data.get("cpf", ""))
         tel_limpo  = re.sub(r'\D', '', form_data.get("telefone", ""))
+        # NOTA: gsheet_utils.append_to_sheet já insere a data/hora automaticamente
+        # na coluna A. Não incluir aqui para não duplicar.
         dados = [
-            agora.strftime("%d/%m/%Y %H:%M:%S"),  # 1. Data
-            protocolo,                             # 2. Protocolo
-            form_data.get("nome", ""),             # 3. Nome
-            form_data.get("genero", ""),           # 4. Gênero
-            cpf_limpo,                             # 5. CPF
-            form_data.get("nascimento", ""),       # 6. Nascimento
-            tel_limpo,                             # 7. Whatsapp
-            form_data.get("email", ""),            # 8. Email
-            form_data.get("cep", ""),              # 9. CEP
-            form_data.get("bairro", ""),           # 10. Bairro
-            form_data.get("local", ""),            # 11. Local do Curso
-            form_data.get("curso", ""),            # 12. Curso
-            form_data.get("turma", ""),            # 13. Turma
-            form_data.get("dias_aula", ""),        # 14. Dias de Aula
-            form_data.get("horario", ""),          # 15. Horário
-            form_data.get("data_inicio", ""),      # 16. Data de Início
-            form_data.get("encerramento", ""),     # 17. Encerramento
-            form_data.get("endereco_curso", ""),   # 18. Endereço do Curso
-            form_data.get("como_conheceu", ""),    # 19. Como Conheceu
+            protocolo,                             # 1. Protocolo → col B
+            form_data.get("nome", ""),             # 2. Nome → col C
+            form_data.get("genero", ""),           # 3. Gênero → col D
+            cpf_limpo,                             # 4. CPF → col E
+            form_data.get("nascimento", ""),       # 5. Nascimento → col F
+            tel_limpo,                             # 6. Whatsapp → col G
+            form_data.get("email", ""),            # 7. Email → col H
+            form_data.get("cep", ""),              # 8. CEP → col I
+            form_data.get("bairro", ""),           # 9. Bairro → col J
+            form_data.get("local", ""),            # 10. Local do Curso → col K
+            form_data.get("curso", ""),            # 11. Curso → col L
+            form_data.get("turma", ""),            # 12. Turma → col M
+            form_data.get("dias_aula", ""),        # 13. Dias de Aula → col N
+            form_data.get("horario", ""),          # 14. Horário → col O
+            form_data.get("data_inicio", ""),      # 15. Data de Início → col P
+            form_data.get("encerramento", ""),     # 16. Encerramento → col Q
+            form_data.get("endereco_curso", ""),   # 17. Endereço do Curso → col R
+            form_data.get("como_conheceu", ""),    # 18. Como Conheceu → col S
         ]
         session["confirmacao"] = {
             "protocolo":     protocolo,
