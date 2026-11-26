@@ -104,95 +104,16 @@ ADDRESS_OPTIONS = {
     "38": "📍Rua Inácio Parente, nº 100, bairro Serrinha - Fortaleza, CE - CEP.: 60741-280",
     "39": "📍Rua Dr. Pergentino Maia, nº 379, bairro Messejana - Fortaleza, CE - CEP.: 60840-045",
 }
-# Turmas finalizadas removidas em 06/10/2026:
-# 26/INAT-004, 26/MARK-006, 26/RECP-001, 26/SOMD-008, 26/MNCR-010
-# Turmas removidas em 08/10/2026 (local REGIONAL V - CRECHE NOVO MUNDO PIONEIRO):
-# 26/INAT-007 - Inteligência Artificial, 26/MARK-008 - Marketing Digital
-# Turma removida em 15/10/2026:
-# 26/TRNC-005 - Trancista (REGIONAL V - ESPAÇO DO PROJETO VIDA EM MOVIMENTO)
-# Turmas encerradas removidas em 26/10/2026:
-# 26/SOMD-009 - Social Media (REGIONAL II - INSTITUTO ESCOLHI AMAR) — enc. 21/10/2026
-# 26/MARK-007 - Marketing Digital (REGIONAL I - INSTITUTO VIVA AGAPÊ) — enc. 08/10/2026
-# 26/SOMD-010 - Social Media (REGIONAL IV - INSTITUTO VIVA IDOSO) — enc. 15/10/2026
-# 26/INAT-005 - Inteligência Artificial (REGIONAL V - PROJETO AMIGOS DE DEUS - Colégio Pequeno Aprendiz) — enc. 08/10/2026
-# 26/INAT-006 - Inteligência Artificial (REGIONAL V - PROJETO AMIGOS DE DEUS - Colégio Pequeno Aprendiz) — enc. 08/10/2026
-# 26/ADMN-005 - Auxiliar Administrativo (REGIONAL V - CRECHE NOVO MUNDO PIONEIRO) — enc. 14/10/2026
-# 26/COST-001 - Costura (REGIONAL IX - CUCA JANGURUSSU) — enc. 23/10/2026
-# 26/COST-002 - Costura (REGIONAL VIII - CUCA JOSÉ WALTER) — enc. 23/10/2026
-# 26/COST-003 - Costura (REGIONAL V - SECRETARIA EXECUTIVA) — enc. 23/10/2026
-# 26/COST-004 - Costura (REGIONAL XI - CUCA PICI) — enc. 23/10/2026
-# Turmas removidas em 28/10/2026:
-# 26/ADMN-004 - Auxiliar Administrativo (REGIONAL II - INSTITUTO LOURDES VIANA) — enc. 05/11/2026
-# 26/MARK-010 - Marketing Digital (IEQ JARDIM GUANABARA) — enc. 04/11/2026
-# Turma removida em 30/10/2026:
-# 26/MNCR-011 - Manicure (CRE BOM JARDIM) — enc. 11/11/2026
-# Turma removida em 03/11/2026:
-# 26/DSUN-007 - Designer de Unhas (REGIONAL VIII - CAOF) — enc. 13/11/2026
-# Turmas removidas em 05/11/2026:
-# 26/ADMN-007 - Auxiliar Administrativo (SINE MUNICIPAL PARQUELÂNDIA) — início 17/11/2026, encerramento 01/12/2026
-# 26/MNCR-012 - Manicure (SINE MUNICIPAL PARQUELÂNDIA) — início 16/11/2026, encerramento 20/11/2026
-# 26/ASLO-01 - Assistente de Logística (SINE MUNICIPAL ALDEOTA) — início 17/11/2026, encerramento 01/12/2026
-# 26/RECP-003 - Recepcionista (SINE MUNICIPAL SIQUEIRA) — início 17/11/2026, encerramento 01/12/2026
-# 26/MLRE-01 - Monitor Lazer e Recreação (SINE MUNICIPAL SIQUEIRA) — início 17/11/2026, encerramento 01/12/2026
-# Turma removida em 05/11/2026:
-# 26/TRNC-006 - Trancista (CRE BOM JARDIM) — início 16/11/2026, encerramento 20/11/2026
-# Turma removida em 06/11/2026:
-# 26/DSBR-013 - Designer de Sobrancelhas (REGIONAL VIII - CAOF) — início 09/11/2026, encerramento 13/11/2026
-# Turmas atualizadas em 13/11/2026:
-# 26/COST-005 - Costura (REGIONAL VIII - CUCA JOSÉ WALTER) — início 17/11/2026, encerramento 04/12/2026
-# 26/COST-006 - Costura (REGIONAL V - SECRETARIA EXECUTIVA) — início 17/11/2026, encerramento 04/12/2026
-# 26/COST-007 - Costura (REGIONAL XI - CUCA PICI) — início 17/11/2026, encerramento 04/12/2026
-# Turmas removidas em 13/11/2026 (encerradas):
-# 26/COST-005 - Costura (REGIONAL VIII - CUCA JOSÉ WALTER)
-# 26/COST-006 - Costura (REGIONAL V - SECRETARIA EXECUTIVA)
-# 26/COST-007 - Costura (REGIONAL XI - CUCA PICI)
-# Turmas removidas em 19/11/2026:
-# 26/ADMN-007 - Auxiliar Administrativo (SINE MUNICIPAL PARQUELÂNDIA) — início 17/11/2026, encerramento 01/12/2026
-# 26/MNCR-012 - Manicure (SINE MUNICIPAL PARQUELÂNDIA) — início 16/11/2026, encerramento 20/11/2026
-# 26/ASLO-001 - Assistente de Logística (SINE MUNICIPAL ALDEOTA) — início 17/11/2026, encerramento 01/12/2026
-# 26/MLRE-001 - Monitor Lazer e Recreação (SINE MUNICIPAL SIQUEIRA) — início 17/11/2026, encerramento 01/12/2026
-# Turma atualizada em 19/11/2026:
-# 26/DSBR-014 - Designer de Sobrancelhas (SINE MUNICIPAL PARQUELÂNDIA) — dias de aula: "Terça e Quinta" -> "Segunda a Sexta"
-# Turmas removidas em 23/11/2026:
-# 26/COST-008 - Costura (ATELIÊ CONJUNTO CEARÁ) — horário 08h até 12h
-# 26/COST-009 - Costura (ATELIÊ CONJUNTO PALMEIRAS) — horário 08h até 12h
-# 26/COST-010 - Costura (ATELIÊ BARRA DO CEARÁ) — horário 08h até 12h
-# 26/COST-012 - Costura (ATELIÊ BARRA DO CEARÁ) — horário 13h até 17h
-# 26/EXTC-007 - Extensão de Cílios (SINE MUNICIPAL ALDEOTA)
-# 26/INAT-009 - Inteligência Artificial (SINE MUNICIPAL MARAPONGA)
-# Turmas adicionadas em 16/11/2026:
-# Turmas adicionadas em 23/11/2026:
-# 26/MNCR-013 - Manicure (CENTRO DE REFERÊNCIA DO EMPREENDEDOR (CRE) DE MESSEJANA)
-# Turmas removidas em 24/11/2026:
-# 26/DSBR-014 - Designer de Sobrancelhas (SINE MUNICIPAL PARQUELÂNDIA) — enc. 04/12/2026
-# 26/DSUN-008 - Designer de Unhas (CRE BOM JARDIM) — enc. 11/12/2026
-# 26/COST-011 - Costura (ATELIÊ CANIDEZINHO) — enc. 18/12/2026
-# 26/COST-013 - Costura (ATELIÊ CONJUNTO PALMEIRAS) — enc. 18/12/2026
-# 26/COST-014 - Costura (CRAS DA SERRINHA) — enc. 18/12/2026
-# 26/COST-015 - Costura (ATELIÊ CONJUNTO CEARÁ) — enc. 18/12/2026
-# 26/COST-016 - Costura (CRAS DA SERRINHA) — enc. 18/12/2026
+# Turmas removidas em 26/11/2026:
+# 26/PEDI-004  - Pedicure (CRE BOM JARDIM)
+# 26/MARK-011  - Marketing Digital (SINE MUNICIPAL PANAMERICANO)
+# 26/ASLO-002  - Assistente de Logística (SINE MUNICIPAL PANAMERICANO)
+# 26/SOMD-011  - Social Media (SINE MUNICIPAL MARAPONGA)
 TURMA_OPTIONS = [
-    # OPÇÃO 1 — PEDICURE
-    {"id": "1", "curso_id": "15", "local_id": "28", "turma_codigo": "26/PEDI-004",
-     "dias_aula": "Segunda a Sexta", "horario": "13h até 17h", "vagas": 20,
-     "data_inicio": "30/11/2026", "encerramento": "04/12/2026", "endereco_id": "28"},
-    # OPÇÃO 5 — MARKETING DIGITAL
-    {"id": "5", "curso_id": "2", "local_id": "33", "turma_codigo": "26/MARK-011",
-     "dias_aula": "Terça e Quinta", "horario": "13h até 17h", "vagas": 30,
-     "data_inicio": "01/12/2026", "encerramento": "15/12/2026", "endereco_id": "33"},
-    # OPÇÃO 6 — ASSISTENTE DE LOGÍSTICA
-    {"id": "6", "curso_id": "13", "local_id": "33", "turma_codigo": "26/ASLO-002",
-     "dias_aula": "Terça e Quinta", "horario": "09h até 12h", "vagas": 30,
-     "data_inicio": "01/12/2026", "encerramento": "15/12/2026", "endereco_id": "33"},
-    # OPÇÃO 7 — SOCIAL MEDIA
-    {"id": "7", "curso_id": "8", "local_id": "32", "turma_codigo": "26/SOMD-011",
-     "dias_aula": "Terça e Quinta", "horario": "09h até 12h", "vagas": 30,
-     "data_inicio": "01/12/2026", "encerramento": "15/12/2026", "endereco_id": "32"},
     # OPÇÃO 9 — DESIGNER DE SOBRANCELHAS
     {"id": "9", "curso_id": "11", "local_id": "28", "turma_codigo": "26/DSBR-015",
      "dias_aula": "Segunda a Sexta", "horario": "13h até 17h", "vagas": 30,
      "data_inicio": "14/12/2026", "encerramento": "18/12/2026", "endereco_id": "28"},
-    # ── Turmas adicionadas em 23/11/2026 ──
     # OPÇÃO 23 — MANICURE
     {"id": "23", "curso_id": "6", "local_id": "39", "turma_codigo": "26/MNCR-013",
      "dias_aula": "Segunda a Sexta", "horario": "08h até 12h", "vagas": 30,
