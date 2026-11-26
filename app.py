@@ -109,16 +109,9 @@ ADDRESS_OPTIONS = {
 # 26/MARK-011  - Marketing Digital (SINE MUNICIPAL PANAMERICANO)
 # 26/ASLO-002  - Assistente de Logística (SINE MUNICIPAL PANAMERICANO)
 # 26/SOMD-011  - Social Media (SINE MUNICIPAL MARAPONGA)
-TURMA_OPTIONS = [
-    # OPÇÃO 9 — DESIGNER DE SOBRANCELHAS
-    {"id": "9", "curso_id": "11", "local_id": "28", "turma_codigo": "26/DSBR-015",
-     "dias_aula": "Segunda a Sexta", "horario": "13h até 17h", "vagas": 30,
-     "data_inicio": "14/12/2026", "encerramento": "18/12/2026", "endereco_id": "28"},
-    # OPÇÃO 23 — MANICURE
-    {"id": "23", "curso_id": "6", "local_id": "39", "turma_codigo": "26/MNCR-013",
-     "dias_aula": "Segunda a Sexta", "horario": "08h até 12h", "vagas": 30,
-     "data_inicio": "07/12/2026", "encerramento": "11/12/2026", "endereco_id": "39"},
-]
+# 26/DSBR-015  - Designer de Sobrancelhas (CRE BOM JARDIM)
+# 26/MNCR-013  - Manicure (CRE MESSEJANA)
+TURMA_OPTIONS = []
 COMO_CONHECEU_OPCOES = ["Facebook", "Instagram", "Whatsapp", "Outros"]
 def build_course_options():
     local_by_id  = {opt["id"]: opt for opt in LOCAL_OPTIONS}
@@ -451,6 +444,7 @@ TEMPLATE_WIZARD = r"""
                 </div>
             </div></div>
             <div class="course-accordion-wrap">
+                {% if opcoes %}
                 <h2 class="accordion-heading">Escolha seu curso ({{ cursos_ativos|length }} op&#231;&#245;es dispon&#237;veis):</h2>
                 <div class="course-accordion" id="course-accordion">
                     {% set ns = namespace(cursos_vistos=[]) %}
@@ -490,6 +484,13 @@ TEMPLATE_WIZARD = r"""
                     {% endif %}
                     {% endfor %}
                 </div>
+                {% else %}
+                <div style="margin-top:24px;padding:28px 20px;border-radius:var(--radius);background:hsl(var(--card));box-shadow:var(--shadow-soft);text-align:center;">
+                    <div style="font-size:2.5rem;margin-bottom:12px;">&#128274;</div>
+                    <h2 style="margin:0 0 8px;color:hsl(var(--primary));font-size:1.2rem;font-weight:800;">Inscri&#231;&#245;es encerradas</h2>
+                    <p style="margin:0;color:hsl(var(--muted-foreground));font-size:0.95rem;line-height:1.6;">No momento n&#227;o h&#225; turmas com inscri&#231;&#245;es abertas.<br>Fique atento &#224;s pr&#243;ximas oportunidades!</p>
+                </div>
+                {% endif %}
             </div>
         </div>
 
