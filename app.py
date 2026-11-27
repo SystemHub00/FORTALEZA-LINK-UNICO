@@ -102,7 +102,7 @@ ADDRESS_OPTIONS = {
     "36": "📍Avenida Presidente Castelo Branco, nº 6417, bairro Barra do Ceará - Fortaleza, CE - CEP.: 60334-105",
     "37": "📍Avenida General Osório de Paiva, nº 6061, bairro Canindezinho - Fortaleza, CE - CEP.: 60731-335",
     "38": "📍Rua Inácio Parente, nº 100, bairro Serrinha - Fortaleza, CE - CEP.: 60741-280",
-    "39": "📍Rua Dr. Pergentino Maia, nº 379, bairro Messejana - Fortaleza, CE - CEP.: 60840-045",
+    "39": "📍Rua Joaquim Felício, S/N, bairro Messejana - Fortaleza, CE - CEP.: 60840-110",
 }
 # Turmas removidas em 26/11/2026:
 # 26/PEDI-004  - Pedicure (CRE BOM JARDIM)
