@@ -112,12 +112,8 @@ ADDRESS_OPTIONS = {
 # 26/DSBR-015  - Designer de Sobrancelhas (CRE BOM JARDIM)
 # 26/MNCR-013  - Manicure (CRE MESSEJANA)
 # Turmas adicionadas em 26/11/2026:
-TURMA_OPTIONS = [
-    # OPÇÃO 1 — PEDICURE
-    {"id": "1", "curso_id": "15", "local_id": "39", "turma_codigo": "26/PEDI-005",
-     "dias_aula": "Segunda a Sexta", "horario": "08h até 12h", "vagas": 30,
-     "data_inicio": "14/12/2026", "encerramento": "18/12/2026", "endereco_id": "39"},
-]
+# 26/PEDI-005  - Pedicure (CRE MESSEJANA) — removida em 01/12/2026
+TURMA_OPTIONS = []
 COMO_CONHECEU_OPCOES = ["Facebook", "Instagram", "Whatsapp", "Outros"]
 def build_course_options():
     local_by_id  = {opt["id"]: opt for opt in LOCAL_OPTIONS}
