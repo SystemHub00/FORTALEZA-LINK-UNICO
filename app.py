@@ -56,6 +56,8 @@ LOCAL_OPTIONS = [
     {"id": "37", "nome": "ATELIÊ CANIDEZINHO (CENTRO CULTURAL)"},
     {"id": "38", "nome": "CRAS DA SERRINHA"},
     {"id": "39", "nome": "CENTRO DE REFERÊNCIA DO EMPREENDEDOR (CRE) DE MESSEJANA"},
+    {"id": "40", "nome": "ASSOCIAÇÃO DOS AMIGOS NO COMBATE E EXCLUSÃO SOCIAL"},
+    {"id": "41", "nome": "INSTITUTO VIVA ÁGAPE"},
 ]
 COURSE_CATALOG = [
     {"id": "1",  "nome": "INTELIGÊNCIA ARTIFICIAL"},
@@ -103,6 +105,8 @@ ADDRESS_OPTIONS = {
     "37": "📍Avenida General Osório de Paiva, nº 6061, bairro Canindezinho - Fortaleza, CE - CEP.: 60731-335",
     "38": "📍Rua Inácio Parente, nº 100, bairro Serrinha - Fortaleza, CE - CEP.: 60741-280",
     "39": "📍Rua Joaquim Felício, S/N, bairro Messejana - Fortaleza, CE - CEP.: 60840-110",
+    "40": "📍Rua Estevão de Campos, n° 1199, bairro Barra do Ceará - Fortaleza, CE - CEP.: 60331-240",
+    "41": "📍Rua Pedro Sampaio, n° 453, bairro Vila Velha - Fortaleza, CE - CEP.: 60343-285",
 }
 # Turmas removidas em 26/11/2026:
 # 26/PEDI-004  - Pedicure (CRE BOM JARDIM)
@@ -113,7 +117,31 @@ ADDRESS_OPTIONS = {
 # 26/MNCR-013  - Manicure (CRE MESSEJANA)
 # Turmas adicionadas em 26/11/2026:
 # 26/PEDI-005  - Pedicure (CRE MESSEJANA) — removida em 01/12/2026
-TURMA_OPTIONS = []
+# Turmas adicionadas em 02/12/2026:
+# 26/INAT-010  - Inteligência Artificial (ASSOCIAÇÃO DOS AMIGOS NO COMBATE E EXCLUSÃO SOCIAL)
+# 26/EXTC-008  - Extensão de Cílios (INSTITUTO VIVA ÁGAPE)
+TURMA_OPTIONS = [
+    {
+        "id": "1", "curso_id": "1", "local_id": "40",
+        "turma_codigo": "26/INAT-010",
+        "dias_aula": "Segunda a Sexta",
+        "horario": "18h30 até 20h30",
+        "vagas": 30,
+        "data_inicio": "14/12/2026",
+        "encerramento": "18/12/2026",
+        "endereco_id": "40",
+    },
+    {
+        "id": "2", "curso_id": "7", "local_id": "41",
+        "turma_codigo": "26/EXTC-008",
+        "dias_aula": "Segunda a Sexta",
+        "horario": "13h30 até 17h",
+        "vagas": 30,
+        "data_inicio": "14/12/2026",
+        "encerramento": "18/12/2026",
+        "endereco_id": "41",
+    },
+]
 COMO_CONHECEU_OPCOES = ["Facebook", "Instagram", "Whatsapp", "Outros"]
 def build_course_options():
     local_by_id  = {opt["id"]: opt for opt in LOCAL_OPTIONS}
