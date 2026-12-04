@@ -119,7 +119,7 @@ ADDRESS_OPTIONS = {
 # 26/PEDI-005  - Pedicure (CRE MESSEJANA) — removida em 01/12/2026
 # Turmas adicionadas em 02/12/2026:
 # 26/INAT-010  - Inteligência Artificial (ASSOCIAÇÃO DOS AMIGOS NO COMBATE E EXCLUSÃO SOCIAL)
-# 26/EXTC-008  - Extensão de Cílios (INSTITUTO VIVA ÁGAPE)
+# 26/EXTC-008  - Extensão de Cílios (INSTITUTO VIVA ÁGAPE) — removida em 04/12/2026
 TURMA_OPTIONS = [
     {
         "id": "1", "curso_id": "1", "local_id": "40",
@@ -130,16 +130,6 @@ TURMA_OPTIONS = [
         "data_inicio": "14/12/2026",
         "encerramento": "18/12/2026",
         "endereco_id": "40",
-    },
-    {
-        "id": "2", "curso_id": "7", "local_id": "41",
-        "turma_codigo": "26/EXTC-008",
-        "dias_aula": "Segunda a Sexta",
-        "horario": "13h30 até 17h",
-        "vagas": 20,
-        "data_inicio": "14/12/2026",
-        "encerramento": "18/12/2026",
-        "endereco_id": "41",
     },
 ]
 COMO_CONHECEU_OPCOES = ["Facebook", "Instagram", "Whatsapp", "Outros"]
