@@ -118,24 +118,14 @@ ADDRESS_OPTIONS = {
 # Turmas adicionadas em 26/11/2026:
 # 26/PEDI-005  - Pedicure (CRE MESSEJANA) — removida em 01/12/2026
 # Turmas adicionadas em 02/12/2026:
-# 26/INAT-010  - Inteligência Artificial (ASSOCIAÇÃO DOS AMIGOS NO COMBATE E EXCLUSÃO SOCIAL)
+# 26/INAT-010  - Inteligência Artificial (ASSOCIAÇÃO DOS AMIGOS NO COMBATE E EXCLUSÃO SOCIAL) — removida em 07/12/2026
 # 26/EXTC-008  - Extensão de Cílios (INSTITUTO VIVA ÁGAPE) — removida em 04/12/2026
 # Turmas adicionadas em 04/12/2026:
 # 26/TRNC-007  - Trancista (CAOF - CENTRO DE APOIO E ORIENTAÇÃO)
-# 26/DSBR-017  - Designer de Sobrancelhas (INSTITUTO ESCOLHI AMAR - ACSVP)
+# 26/DSBR-017  - Designer de Sobrancelhas (INSTITUTO ESCOLHI AMAR) — removida em 07/12/2026
 TURMA_OPTIONS = [
     {
-        "id": "1", "curso_id": "1", "local_id": "40",
-        "turma_codigo": "26/INAT-010",
-        "dias_aula": "Segunda a Sexta",
-        "horario": "18h30 até 20h30",
-        "vagas": 20,
-        "data_inicio": "14/12/2026",
-        "encerramento": "18/12/2026",
-        "endereco_id": "40",
-    },
-    {
-        "id": "2", "curso_id": "9", "local_id": "27",
+        "id": "1", "curso_id": "9", "local_id": "27",
         "turma_codigo": "26/TRNC-007",
         "dias_aula": "Segunda a Sexta",
         "horario": "13h30 até 17h30",
@@ -143,16 +133,6 @@ TURMA_OPTIONS = [
         "data_inicio": "14/12/2026",
         "encerramento": "18/12/2026",
         "endereco_id": "27",
-    },
-    {
-        "id": "3", "curso_id": "11", "local_id": "14",
-        "turma_codigo": "26/DSBR-017",
-        "dias_aula": "Segunda a Sexta",
-        "horario": "18h30 até 20h30",
-        "vagas": 20,
-        "data_inicio": "14/12/2026",
-        "encerramento": "18/12/2026",
-        "endereco_id": "14",
     },
 ]
 COMO_CONHECEU_OPCOES = ["Facebook", "Instagram", "Whatsapp", "Outros"]
