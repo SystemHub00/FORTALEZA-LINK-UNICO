@@ -58,6 +58,8 @@ LOCAL_OPTIONS = [
     {"id": "39", "nome": "CENTRO DE REFERÊNCIA DO EMPREENDEDOR (CRE) DE MESSEJANA"},
     {"id": "40", "nome": "ASSOCIAÇÃO DOS AMIGOS NO COMBATE E EXCLUSÃO SOCIAL"},
     {"id": "41", "nome": "INSTITUTO VIVA ÁGAPE"},
+    {"id": "42", "nome": "ASSOCIAÇÃO BENEFICIENTE ESTRELA DA MANHÃ"},
+    {"id": "43", "nome": "CCDH CONJUNTO PALMEIRAS (CENTRO DE CIDADANIA E DIREITOS HUMANOS)"},
 ]
 COURSE_CATALOG = [
     {"id": "1",  "nome": "INTELIGÊNCIA ARTIFICIAL"},
@@ -107,6 +109,8 @@ ADDRESS_OPTIONS = {
     "39": "📍Rua Joaquim Felício, S/N, bairro Messejana - Fortaleza, CE - CEP.: 60840-110",
     "40": "📍Rua Estevão de Campos, n° 1199, bairro Barra do Ceará - Fortaleza, CE - CEP.: 60331-240",
     "41": "📍Rua Pedro Sampaio, n° 453, bairro Vila Velha - Fortaleza, CE - CEP.: 60343-285",
+    "42": "📍Rua Engenheiro João Nogueira, n° 363, bairro Álvaro Weyne - Fortaleza, CE - CEP.: 60335-140",
+    "43": "📍Avenida Castelo de Castro, n° 2842, bairro Jangurussu - Fortaleza, CE - CEP.: 60870-066",
 }
 # Turmas removidas em 26/11/2026:
 # 26/PEDI-004  - Pedicure (CRE BOM JARDIM)
@@ -123,6 +127,12 @@ ADDRESS_OPTIONS = {
 # Turmas adicionadas em 04/12/2026:
 # 26/TRNC-007  - Trancista (CAOF - CENTRO DE APOIO E ORIENTAÇÃO)
 # 26/DSBR-017  - Designer de Sobrancelhas (INSTITUTO ESCOLHI AMAR) — removida em 07/12/2026
+# Turmas adicionadas em 08/12/2026:
+# 26/TRNC-008  - Trancista (ASSOCIAÇÃO BENEFICIENTE ESTRELA DA MANHÃ)
+# 26/INAT-011  - Inteligência Artificial (ASSOCIAÇÃO BENEFICIENTE ESTRELA DA MANHÃ)
+# 26/SOMD-012  - Social Media (ASSOCIAÇÃO BENEFICIENTE ESTRELA DA MANHÃ)
+# 26/EXTC-009  - Extensão de Cílios (CCDH CONJUNTO PALMEIRAS)
+# 26/DSBR-018  - Designer de Sobrancelhas (CCDH CONJUNTO PALMEIRAS)
 TURMA_OPTIONS = [
     {
         "id": "1", "curso_id": "9", "local_id": "27",
@@ -133,6 +143,56 @@ TURMA_OPTIONS = [
         "data_inicio": "14/12/2026",
         "encerramento": "18/12/2026",
         "endereco_id": "27",
+    },
+    {
+        "id": "2", "curso_id": "9", "local_id": "42",
+        "turma_codigo": "26/TRNC-008",
+        "dias_aula": "Segunda a Sexta",
+        "horario": "13h30 até 17h30",
+        "vagas": 30,
+        "data_inicio": "25/01/2027",
+        "encerramento": "29/01/2027",
+        "endereco_id": "42",
+    },
+    {
+        "id": "3", "curso_id": "1", "local_id": "42",
+        "turma_codigo": "26/INAT-011",
+        "dias_aula": "Segunda a Sexta",
+        "horario": "13h30 até 17h30",
+        "vagas": 30,
+        "data_inicio": "18/01/2027",
+        "encerramento": "22/01/2027",
+        "endereco_id": "42",
+    },
+    {
+        "id": "4", "curso_id": "8", "local_id": "42",
+        "turma_codigo": "26/SOMD-012",
+        "dias_aula": "Segunda a Sexta",
+        "horario": "13h30 até 17h30",
+        "vagas": 30,
+        "data_inicio": "11/01/2027",
+        "encerramento": "15/01/2027",
+        "endereco_id": "42",
+    },
+    {
+        "id": "5", "curso_id": "7", "local_id": "43",
+        "turma_codigo": "26/EXTC-009",
+        "dias_aula": "Segunda a Sexta",
+        "horario": "08h30 até 12h",
+        "vagas": 30,
+        "data_inicio": "11/01/2027",
+        "encerramento": "15/01/2027",
+        "endereco_id": "43",
+    },
+    {
+        "id": "6", "curso_id": "11", "local_id": "43",
+        "turma_codigo": "26/DSBR-018",
+        "dias_aula": "Segunda a Sexta",
+        "horario": "13h30 até 17h",
+        "vagas": 30,
+        "data_inicio": "11/01/2027",
+        "encerramento": "15/01/2027",
+        "endereco_id": "43",
     },
 ]
 COMO_CONHECEU_OPCOES = ["Facebook", "Instagram", "Whatsapp", "Outros"]
