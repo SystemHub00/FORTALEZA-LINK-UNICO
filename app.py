@@ -7,6 +7,7 @@ import uuid
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from urllib.parse import quote
+from zoneinfo import ZoneInfo
 import requests
 from flask import Flask, redirect, render_template_string, request, session, url_for
 from gsheet_utils import append_to_sheet
@@ -256,6 +257,15 @@ app.secret_key = os.environ.get("FLASK_SECRET_KEY", "fortaleza-chave-secreta-pad
 SUPABASE_URL     = "https://egpyhfzatabyftwajoad.supabase.co/functions/v1/fgm-fortaleza-register"
 SUPABASE_API_KEY = os.environ.get("SUPABASE_API_KEY") or os.environ.get("FGM_FORTALEZA_API_KEY", "")
 
+# ── FICHLY (plataforma de leads) ────────────────────────────
+# Recomendado: definir FICHLY_URL nas variáveis de ambiente do Render
+# e remover a URL padrão abaixo do código.
+FICHLY_URL = os.environ.get(
+    "FICHLY_URL",
+    "https://fichly.onrender.com/api/leads/lk_GpqwkCnN49ltDhTkjAGopBo5Mbzj8Mr20mCmqAh5",
+)
+FUSO_FORTALEZA = ZoneInfo("America/Fortaleza")
+
 def _com_tentativas(nome, funcao, tentativas=3, espera=2):
     for n in range(1, tentativas + 1):
         try:
@@ -286,20 +296,56 @@ def send_registration_to_supabase(form_data):
     }
     return requests.post(SUPABASE_URL, json=payload, headers=headers, timeout=(5, 15))
 
+def send_registration_to_fichly(form_data):
+    payload = {
+        "data":           datetime.now(FUSO_FORTALEZA).strftime("%d/%m/%Y %H:%M:%S"),
+        "protocolo":      form_data.get("protocolo", ""),
+        "nome":           form_data.get("nome", ""),
+        "genero":         form_data.get("genero", ""),
+        "cpf":            re.sub(r"\D", "", form_data.get("cpf", "")),
+        "nascimento":     form_data.get("nascimento", ""),
+        "telefone":       re.sub(r"\D", "", form_data.get("telefone", "")),
+        "email":          form_data.get("email", ""),
+        "cep":            form_data.get("cep", ""),
+        "bairro":         form_data.get("bairro", ""),
+        "local":          form_data.get("local", ""),
+        "curso":          form_data.get("curso", ""),
+        "turma":          form_data.get("turma", ""),
+        "dias_aula":      form_data.get("dias_aula", ""),
+        "horario":        form_data.get("horario", ""),
+        "data_inicio":    form_data.get("data_inicio", ""),
+        "encerramento":   form_data.get("encerramento", ""),
+        "endereco_curso": form_data.get("endereco_curso", ""),
+        "como_conheceu":  form_data.get("como_conheceu", ""),
+    }
+    # Timeout de leitura maior: no Render o serviço pode demorar para "acordar"
+    resp = requests.post(FICHLY_URL, json=payload, timeout=(10, 60))
+    resp.raise_for_status()  # erro 4xx/5xx conta como falha e tenta de novo
+    return resp
+
 def processar_inscricao_em_segundo_plano(dados, form_data):
     protocolo = dados[0]  # dados[0] = Protocolo (gsheet_utils insere Data na col A automaticamente)
+    # 1) Google Sheets
     try:
         _com_tentativas("Planilha", lambda: append_to_sheet(dados))
         print(f"[Planilha] inscricao {protocolo} salva", flush=True)
     except Exception:
         traceback.print_exc()
         print("INSCRICAO_NAO_SALVA_PLANILHA " + json.dumps(dados, ensure_ascii=False), flush=True)
+    # 2) Supabase
     try:
         resp = _com_tentativas("Supabase", lambda: send_registration_to_supabase(form_data))
         print(f"[Supabase] inscricao {protocolo} enviada: {resp.status_code}", flush=True)
     except Exception:
         traceback.print_exc()
         print(f"INSCRICAO_NAO_ENVIADA_SUPABASE {protocolo}", flush=True)
+    # 3) Fichly
+    try:
+        resp = _com_tentativas("Fichly", lambda: send_registration_to_fichly(form_data))
+        print(f"[Fichly] inscricao {protocolo} enviada: {resp.status_code}", flush=True)
+    except Exception:
+        traceback.print_exc()
+        print("INSCRICAO_NAO_ENVIADA_FICHLY " + json.dumps(form_data, ensure_ascii=False), flush=True)
 
 TEMPLATE_WIZARD = r"""
 <!DOCTYPE html>
