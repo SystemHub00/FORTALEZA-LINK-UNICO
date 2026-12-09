@@ -125,7 +125,7 @@ ADDRESS_OPTIONS = {
 # 26/INAT-010  - Inteligência Artificial (ASSOCIAÇÃO DOS AMIGOS NO COMBATE E EXCLUSÃO SOCIAL) — removida em 07/12/2026
 # 26/EXTC-008  - Extensão de Cílios (INSTITUTO VIVA ÁGAPE) — removida em 04/12/2026
 # Turmas adicionadas em 04/12/2026:
-# 26/TRNC-007  - Trancista (CAOF - CENTRO DE APOIO E ORIENTAÇÃO)
+# 26/TRNC-007  - Trancista (CAOF - CENTRO DE APOIO E ORIENTAÇÃO) — removida em 09/12/2026
 # 26/DSBR-017  - Designer de Sobrancelhas (INSTITUTO ESCOLHI AMAR) — removida em 07/12/2026
 # Turmas adicionadas em 08/12/2026:
 # 26/TRNC-008  - Trancista (ASSOCIAÇÃO BENEFICIENTE ESTRELA DA MANHÃ)
@@ -135,17 +135,7 @@ ADDRESS_OPTIONS = {
 # 26/DSBR-018  - Designer de Sobrancelhas (CCDH CONJUNTO PALMEIRAS)
 TURMA_OPTIONS = [
     {
-        "id": "1", "curso_id": "9", "local_id": "27",
-        "turma_codigo": "26/TRNC-007",
-        "dias_aula": "Segunda a Sexta",
-        "horario": "13h30 até 17h30",
-        "vagas": 20,
-        "data_inicio": "14/12/2026",
-        "encerramento": "18/12/2026",
-        "endereco_id": "27",
-    },
-    {
-        "id": "2", "curso_id": "9", "local_id": "42",
+        "id": "1", "curso_id": "9", "local_id": "42",
         "turma_codigo": "26/TRNC-008",
         "dias_aula": "Segunda a Sexta",
         "horario": "13h30 até 17h30",
@@ -155,7 +145,7 @@ TURMA_OPTIONS = [
         "endereco_id": "42",
     },
     {
-        "id": "3", "curso_id": "1", "local_id": "42",
+        "id": "2", "curso_id": "1", "local_id": "42",
         "turma_codigo": "26/INAT-011",
         "dias_aula": "Segunda a Sexta",
         "horario": "13h30 até 17h30",
@@ -165,7 +155,7 @@ TURMA_OPTIONS = [
         "endereco_id": "42",
     },
     {
-        "id": "4", "curso_id": "8", "local_id": "42",
+        "id": "3", "curso_id": "8", "local_id": "42",
         "turma_codigo": "26/SOMD-012",
         "dias_aula": "Segunda a Sexta",
         "horario": "13h30 até 17h30",
@@ -175,7 +165,7 @@ TURMA_OPTIONS = [
         "endereco_id": "42",
     },
     {
-        "id": "5", "curso_id": "7", "local_id": "43",
+        "id": "4", "curso_id": "7", "local_id": "43",
         "turma_codigo": "26/EXTC-009",
         "dias_aula": "Segunda a Sexta",
         "horario": "08h30 até 12h",
@@ -185,7 +175,7 @@ TURMA_OPTIONS = [
         "endereco_id": "43",
     },
     {
-        "id": "6", "curso_id": "11", "local_id": "43",
+        "id": "5", "curso_id": "11", "local_id": "43",
         "turma_codigo": "26/DSBR-018",
         "dias_aula": "Segunda a Sexta",
         "horario": "13h30 até 17h",
