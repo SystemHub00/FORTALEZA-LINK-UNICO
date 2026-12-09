@@ -61,6 +61,11 @@ LOCAL_OPTIONS = [
     {"id": "41", "nome": "INSTITUTO VIVA ÁGAPE"},
     {"id": "42", "nome": "ASSOCIAÇÃO BENEFICIENTE ESTRELA DA MANHÃ"},
     {"id": "43", "nome": "CCDH CONJUNTO PALMEIRAS (CENTRO DE CIDADANIA E DIREITOS HUMANOS)"},
+    {"id": "44", "nome": "CRAS MONDUBIM"},
+    {"id": "45", "nome": "CRAS GRANJA PORTUGAL"},
+    {"id": "46", "nome": "CRAS DENDÊ"},
+    {"id": "47", "nome": "CRAS BARRA DO CEARÁ"},
+    {"id": "48", "nome": "COLONIA DE PESCADORES Z-8 DE FORTALEZA"},
 ]
 COURSE_CATALOG = [
     {"id": "1",  "nome": "INTELIGÊNCIA ARTIFICIAL"},
@@ -78,6 +83,7 @@ COURSE_CATALOG = [
     {"id": "13", "nome": "ASSISTENTE DE LOGÍSTICA"},
     {"id": "14", "nome": "MONITOR LAZER E RECREAÇÃO"},
     {"id": "15", "nome": "PEDICURE"},
+    {"id": "16", "nome": "GESTÃO DE RESÍDUOS SÓLIDOS"},
 ]
 ADDRESS_OPTIONS = {
     "5":  "📍Rua Costa Freire, nº 2238, bairro Parangaba - Fortaleza, CE - CEP.: 60.730-255",
@@ -112,6 +118,11 @@ ADDRESS_OPTIONS = {
     "41": "📍Rua Pedro Sampaio, n° 453, bairro Vila Velha - Fortaleza, CE - CEP.: 60343-285",
     "42": "📍Rua Engenheiro João Nogueira, n° 363, bairro Álvaro Weyne - Fortaleza, CE - CEP.: 60335-140",
     "43": "📍Avenida Castelo de Castro, n° 2842, bairro Jangurussu - Fortaleza, CE - CEP.: 60870-066",
+    "44": "📍Avenida Waldir Diogo, n° 840, bairro Manoel Sátiro - Fortaleza, CE - CEP.: 60764-020",
+    "45": "📍Rua Humberto Lomeu, n° 1130, bairro Granja Portugal - Fortaleza, CE - CEP.: 60541-115",
+    "46": "📍Rua Desembargador Floriano Benevides Magalhães, n° 432, bairro Edson Queiroz - Fortaleza, CE - CEP.: 60811-690",
+    "47": "📍Rua Cândido Castelo Branco, S/N, bairro Barra do Ceará - Fortaleza, CE - CEP.: 60331-190",
+    "48": "📍Avenida César Cals, n° 130, bairro Vicente Pinzón - Fortaleza, CE - CEP.: 60181-005",
 }
 # Turmas removidas em 26/11/2026:
 # 26/PEDI-004  - Pedicure (CRE BOM JARDIM)
@@ -134,6 +145,12 @@ ADDRESS_OPTIONS = {
 # 26/SOMD-012  - Social Media (ASSOCIAÇÃO BENEFICIENTE ESTRELA DA MANHÃ)
 # 26/EXTC-009  - Extensão de Cílios (CCDH CONJUNTO PALMEIRAS)
 # 26/DSBR-018  - Designer de Sobrancelhas (CCDH CONJUNTO PALMEIRAS)
+# Turmas adicionadas em 09/12/2026:
+# 26/PEDI-006  - Pedicure (CRAS MONDUBIM)
+# 26/MNCR-014  - Manicure (CRAS GRANJA PORTUGAL)
+# 26/ADMN-008  - Auxiliar Administrativo (CRAS DENDÊ)
+# 26/DSBR-019  - Designer de Sobrancelhas (CRAS BARRA DO CEARÁ)
+# 26/GRSO-001  - Gestão de Resíduos Sólidos (COLONIA DE PESCADORES Z-8 DE FORTALEZA)
 TURMA_OPTIONS = [
     {
         "id": "1", "curso_id": "9", "local_id": "42",
@@ -184,6 +201,56 @@ TURMA_OPTIONS = [
         "data_inicio": "11/01/2027",
         "encerramento": "15/01/2027",
         "endereco_id": "43",
+    },
+    {
+        "id": "6", "curso_id": "15", "local_id": "44",
+        "turma_codigo": "26/PEDI-006",
+        "dias_aula": "Segunda a Sexta",
+        "horario": "13h30 até 17h",
+        "vagas": 30,
+        "data_inicio": "14/12/2026",
+        "encerramento": "18/12/2026",
+        "endereco_id": "44",
+    },
+    {
+        "id": "7", "curso_id": "6", "local_id": "45",
+        "turma_codigo": "26/MNCR-014",
+        "dias_aula": "Segunda a Sexta",
+        "horario": "13h30 até 17h",
+        "vagas": 13,
+        "data_inicio": "14/12/2026",
+        "encerramento": "18/12/2026",
+        "endereco_id": "45",
+    },
+    {
+        "id": "8", "curso_id": "10", "local_id": "46",
+        "turma_codigo": "26/ADMN-008",
+        "dias_aula": "Segunda a Sexta",
+        "horario": "14h até 16h30",
+        "vagas": 20,
+        "data_inicio": "14/12/2026",
+        "encerramento": "18/12/2026",
+        "endereco_id": "46",
+    },
+    {
+        "id": "9", "curso_id": "11", "local_id": "47",
+        "turma_codigo": "26/DSBR-019",
+        "dias_aula": "Segunda a Sexta",
+        "horario": "08h30 até 12h",
+        "vagas": 20,
+        "data_inicio": "14/12/2026",
+        "encerramento": "18/12/2026",
+        "endereco_id": "47",
+    },
+    {
+        "id": "10", "curso_id": "16", "local_id": "48",
+        "turma_codigo": "26/GRSO-001",
+        "dias_aula": "Terça a Quinta",
+        "horario": "09h até 16h",
+        "vagas": 30,
+        "data_inicio": "15/12/2026",
+        "encerramento": "17/12/2026",
+        "endereco_id": "48",
     },
 ]
 COMO_CONHECEU_OPCOES = ["Facebook", "Instagram", "Whatsapp", "Outros"]
@@ -573,7 +640,7 @@ TEMPLATE_WIZARD = r"""
                     {% set turmas_do_curso = opcoes | selectattr("curso_id", "equalto", op.curso_id) | list %}
                     <div class="accordion-item" id="accordion-{{ op.curso_id }}">
                         <button type="button" class="accordion-header" onclick="toggleAccordion('{{ op.curso_id }}')">
-                            <span class="accordion-icon">{% if op.curso_id == '1' %}&#129302;{% elif op.curso_id == '2' %}&#128241;{% elif op.curso_id == '3' %}&#128131;{% elif op.curso_id == '4' %}&#128133;{% elif op.curso_id == '5' %}&#128188;{% elif op.curso_id == '6' %}&#128133;{% elif op.curso_id == '7' %}&#10024;{% elif op.curso_id == '8' %}&#128247;{% elif op.curso_id == '9' %}&#9999;&#65039;{% elif op.curso_id == '10' %}&#128196;{% elif op.curso_id == '11' %}&#128140;{% elif op.curso_id == '12' %}&#129535;{% elif op.curso_id == '13' %}&#128666;{% elif op.curso_id == '14' %}&#9917;{% elif op.curso_id == '15' %}&#128133;{% else %}&#127891;{% endif %}</span>
+                            <span class="accordion-icon">{% if op.curso_id == '1' %}&#129302;{% elif op.curso_id == '2' %}&#128241;{% elif op.curso_id == '3' %}&#128131;{% elif op.curso_id == '4' %}&#128133;{% elif op.curso_id == '5' %}&#128188;{% elif op.curso_id == '6' %}&#128133;{% elif op.curso_id == '7' %}&#10024;{% elif op.curso_id == '8' %}&#128247;{% elif op.curso_id == '9' %}&#9999;&#65039;{% elif op.curso_id == '10' %}&#128196;{% elif op.curso_id == '11' %}&#128140;{% elif op.curso_id == '12' %}&#129535;{% elif op.curso_id == '13' %}&#128666;{% elif op.curso_id == '14' %}&#9917;{% elif op.curso_id == '15' %}&#128133;{% elif op.curso_id == '16' %}&#9851;&#65039;{% else %}&#127891;{% endif %}</span>
                             <span class="accordion-header-text">
                                 <span class="accordion-curso-nome">{{ op.curso }}</span>
                                 <span class="accordion-curso-count">{{ turmas_do_curso|length }} turma{{ 's' if turmas_do_curso|length > 1 else '' }} dispon&#237;ve{{ 'is' if turmas_do_curso|length > 1 else 'l' }}</span>
