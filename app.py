@@ -143,7 +143,7 @@ ADDRESS_OPTIONS = {
 # 26/TRNC-008  - Trancista (ASSOCIAÇÃO BENEFICIENTE ESTRELA DA MANHÃ)
 # 26/INAT-011  - Inteligência Artificial (ASSOCIAÇÃO BENEFICIENTE ESTRELA DA MANHÃ)
 # 26/SOMD-012  - Social Media (ASSOCIAÇÃO BENEFICIENTE ESTRELA DA MANHÃ)
-# 26/EXTC-009  - Extensão de Cílios (CCDH CONJUNTO PALMEIRAS)
+# 26/EXTC-009  - Extensão de Cílios (CCDH CONJUNTO PALMEIRAS) — removida em 10/12/2026
 # 26/DSBR-018  - Designer de Sobrancelhas (CCDH CONJUNTO PALMEIRAS) — removida em 09/12/2026
 # Turmas adicionadas em 09/12/2026:
 # 26/PEDI-006  - Pedicure (CRAS MONDUBIM)
@@ -183,17 +183,7 @@ TURMA_OPTIONS = [
         "endereco_id": "42",
     },
     {
-        "id": "4", "curso_id": "7", "local_id": "43",
-        "turma_codigo": "26/EXTC-009",
-        "dias_aula": "Segunda a Sexta",
-        "horario": "08h30 até 12h",
-        "vagas": 30,
-        "data_inicio": "11/01/2027",
-        "encerramento": "15/01/2027",
-        "endereco_id": "43",
-    },
-    {
-        "id": "5", "curso_id": "15", "local_id": "44",
+        "id": "4", "curso_id": "15", "local_id": "44",
         "turma_codigo": "26/PEDI-006",
         "dias_aula": "Segunda a Sexta",
         "horario": "13h30 até 17h",
@@ -203,7 +193,7 @@ TURMA_OPTIONS = [
         "endereco_id": "44",
     },
     {
-        "id": "6", "curso_id": "6", "local_id": "45",
+        "id": "5", "curso_id": "6", "local_id": "45",
         "turma_codigo": "26/MNCR-014",
         "dias_aula": "Segunda a Sexta",
         "horario": "13h30 até 17h",
@@ -213,7 +203,7 @@ TURMA_OPTIONS = [
         "endereco_id": "45",
     },
     {
-        "id": "7", "curso_id": "10", "local_id": "46",
+        "id": "6", "curso_id": "10", "local_id": "46",
         "turma_codigo": "26/ADMN-008",
         "dias_aula": "Segunda a Sexta",
         "horario": "14h até 16h30",
@@ -223,7 +213,7 @@ TURMA_OPTIONS = [
         "endereco_id": "46",
     },
     {
-        "id": "8", "curso_id": "11", "local_id": "47",
+        "id": "7", "curso_id": "11", "local_id": "47",
         "turma_codigo": "26/DSBR-019",
         "dias_aula": "Segunda a Sexta",
         "horario": "08h30 até 12h",
@@ -233,7 +223,7 @@ TURMA_OPTIONS = [
         "endereco_id": "47",
     },
     {
-        "id": "9", "curso_id": "16", "local_id": "48",
+        "id": "8", "curso_id": "16", "local_id": "48",
         "turma_codigo": "26/GRSO-001",
         "dias_aula": "Terça a Quinta",
         "horario": "09h até 16h",
