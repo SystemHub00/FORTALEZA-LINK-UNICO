@@ -10,6 +10,7 @@ from urllib.parse import quote
 from zoneinfo import ZoneInfo
 import requests
 from flask import Flask, redirect, render_template_string, request, session, url_for
+from gsheet_utils import append_to_sheet
 ALLOWED_EMAIL_PATTERN = re.compile(
     r"^[a-zA-Z0-9_.+-]+@((gmail|hotmail|outlook|yahoo)\.(com|com\.br))$",
     re.IGNORECASE,
@@ -333,9 +334,16 @@ def send_registration_to_fichly(form_data):
     resp.raise_for_status()  # erro 4xx/5xx conta como falha e tenta de novo
     return resp
 
-def processar_inscricao_em_segundo_plano(form_data):
-    protocolo = form_data.get("protocolo", "")
-    # Único destino: Fichly
+def processar_inscricao_em_segundo_plano(dados, form_data):
+    protocolo = dados[0]  # dados[0] = Protocolo (gsheet_utils insere Data na col A automaticamente)
+    # 1) Google Sheets
+    try:
+        _com_tentativas("Planilha", lambda: append_to_sheet(dados))
+        print(f"[Planilha] inscricao {protocolo} salva", flush=True)
+    except Exception:
+        traceback.print_exc()
+        print("INSCRICAO_NAO_SALVA_PLANILHA " + json.dumps(dados, ensure_ascii=False), flush=True)
+    # 2) Fichly
     try:
         resp = _com_tentativas("Fichly", lambda: send_registration_to_fichly(form_data))
         print(f"[Fichly] inscricao {protocolo} enviada: {resp.status_code}", flush=True)
@@ -1070,6 +1078,30 @@ def inscricao_unica():
         agora     = datetime.now(timezone.utc)
         protocolo = agora.strftime("%Y%m%d%H%M%S") + "-" + str(uuid.uuid4())[:6].upper()
         form_data["protocolo"] = protocolo
+        cpf_limpo  = re.sub(r'\D', '', form_data.get("cpf", ""))
+        tel_limpo  = re.sub(r'\D', '', form_data.get("telefone", ""))
+        # NOTA: gsheet_utils.append_to_sheet já insere a data/hora automaticamente
+        # na coluna A. Não incluir aqui para não duplicar.
+        dados = [
+            protocolo,                             # 1. Protocolo → col B
+            form_data.get("nome", ""),             # 2. Nome → col C
+            form_data.get("genero", ""),           # 3. Gênero → col D
+            cpf_limpo,                             # 4. CPF → col E
+            form_data.get("nascimento", ""),       # 5. Nascimento → col F
+            tel_limpo,                             # 6. Whatsapp → col G
+            form_data.get("email", ""),            # 7. Email → col H
+            form_data.get("cep", ""),              # 8. CEP → col I
+            form_data.get("bairro", ""),           # 9. Bairro → col J
+            form_data.get("local", ""),            # 10. Local do Curso → col K
+            form_data.get("curso", ""),            # 11. Curso → col L
+            form_data.get("turma", ""),            # 12. Turma → col M
+            form_data.get("dias_aula", ""),        # 13. Dias de Aula → col N
+            form_data.get("horario", ""),          # 14. Horário → col O
+            form_data.get("data_inicio", ""),      # 15. Data de Início → col P
+            form_data.get("encerramento", ""),     # 16. Encerramento → col Q
+            form_data.get("endereco_curso", ""),   # 17. Endereço do Curso → col R
+            form_data.get("como_conheceu", ""),    # 18. Como Conheceu → col S
+        ]
         session["confirmacao"] = {
             "protocolo":     protocolo,
             "nome":          form_data.get("nome", ""),
@@ -1083,7 +1115,7 @@ def inscricao_unica():
             "endereco_curso":form_data.get("endereco_curso", ""),
         }
         BACKGROUND_EXECUTOR.submit(
-            processar_inscricao_em_segundo_plano, dict(form_data)
+            processar_inscricao_em_segundo_plano, dados, dict(form_data)
         )
         return redirect(url_for("confirmacao"))
 
