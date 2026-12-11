@@ -326,6 +326,7 @@ def send_registration_to_fichly(form_data):
         "encerramento":   form_data.get("encerramento", ""),
         "endereco_curso": form_data.get("endereco_curso", ""),
         "como_conheceu":  form_data.get("como_conheceu", ""),
+        "endereco_aluno": f"{form_data.get('bairro', '')} - CEP {form_data.get('cep', '')}".strip(" -"),
     }
     # Timeout de leitura maior: no Render o serviço pode demorar para "acordar"
     resp = requests.post(FICHLY_URL, json=payload, timeout=(10, 60))
