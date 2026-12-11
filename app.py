@@ -150,7 +150,7 @@ ADDRESS_OPTIONS = {
 # 26/DSBR-018  - Designer de Sobrancelhas (CCDH CONJUNTO PALMEIRAS) — removida em 09/12/2026
 # Turmas adicionadas em 09/12/2026:
 # 26/PEDI-006  - Pedicure (CRAS MONDUBIM) — removida em 11/12/2026
-# 26/MNCR-014  - Manicure (CRAS GRANJA PORTUGAL)
+# 26/MNCR-014  - Manicure (CRAS GRANJA PORTUGAL) — removida em 11/12/2026
 # 26/ADMN-008  - Auxiliar Administrativo (CRAS DENDÊ) — removida em 11/12/2026
 # 26/DSBR-019  - Designer de Sobrancelhas (CRAS BARRA DO CEARÁ) — removida em 11/12/2026
 # 26/GRSO-001  - Gestão de Resíduos Sólidos (COLONIA DE PESCADORES Z-8 DE FORTALEZA)
@@ -178,17 +178,7 @@ TURMA_OPTIONS = [
         "endereco_id": "42",
     },
     {
-        "id": "3", "curso_id": "6", "local_id": "45",
-        "turma_codigo": "26/MNCR-014",
-        "dias_aula": "Segunda a Sexta",
-        "horario": "13h30 até 17h",
-        "vagas": 30,
-        "data_inicio": "14/12/2026",
-        "encerramento": "18/12/2026",
-        "endereco_id": "45",
-    },
-    {
-        "id": "4", "curso_id": "16", "local_id": "48",
+        "id": "3", "curso_id": "16", "local_id": "48",
         "turma_codigo": "26/GRSO-001",
         "dias_aula": "Terça a Quinta",
         "horario": "09h até 16h",
@@ -198,7 +188,7 @@ TURMA_OPTIONS = [
         "endereco_id": "48",
     },
     {
-        "id": "5", "curso_id": "17", "local_id": "49",
+        "id": "4", "curso_id": "17", "local_id": "49",
         "turma_codigo": "26/CMAR-001",
         "dias_aula": "Quarta a Terça",
         "horario": "13h30 até 17h",
