@@ -309,7 +309,7 @@ SUPABASE_API_KEY = os.environ.get("SUPABASE_API_KEY") or os.environ.get("FGM_FOR
 # e remover a URL padrão abaixo do código.
 FICHLY_URL = os.environ.get(
     "FICHLY_URL",
-    "https://fichly.onrender.com/api/leads/lk_GpqwkCnN49ltDhTkjAGopBo5Mbzj8Mr20mCmqAh5",
+    "https://fichly.org/api/leads/lk_GpqwkCnN49ltDhTkjAGopBo5Mbzj8Mr20mCmqAh5",
 )
 FUSO_FORTALEZA = ZoneInfo("America/Fortaleza")
 
