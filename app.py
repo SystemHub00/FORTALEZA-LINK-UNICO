@@ -149,7 +149,7 @@ ADDRESS_OPTIONS = {
 # 26/PEDI-006  - Pedicure (CRAS MONDUBIM)
 # 26/MNCR-014  - Manicure (CRAS GRANJA PORTUGAL)
 # 26/ADMN-008  - Auxiliar Administrativo (CRAS DENDÊ)
-# 26/DSBR-019  - Designer de Sobrancelhas (CRAS BARRA DO CEARÁ)
+# 26/DSBR-019  - Designer de Sobrancelhas (CRAS BARRA DO CEARÁ) — removida em 11/12/2026
 # 26/GRSO-001  - Gestão de Resíduos Sólidos (COLONIA DE PESCADORES Z-8 DE FORTALEZA)
 TURMA_OPTIONS = [
     {
@@ -213,17 +213,7 @@ TURMA_OPTIONS = [
         "endereco_id": "46",
     },
     {
-        "id": "7", "curso_id": "11", "local_id": "47",
-        "turma_codigo": "26/DSBR-019",
-        "dias_aula": "Segunda a Sexta",
-        "horario": "08h30 até 12h",
-        "vagas": 30,
-        "data_inicio": "14/12/2026",
-        "encerramento": "18/12/2026",
-        "endereco_id": "47",
-    },
-    {
-        "id": "8", "curso_id": "16", "local_id": "48",
+        "id": "7", "curso_id": "16", "local_id": "48",
         "turma_codigo": "26/GRSO-001",
         "dias_aula": "Terça a Quinta",
         "horario": "09h até 16h",
