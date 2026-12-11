@@ -220,11 +220,11 @@ TURMA_OPTIONS = [
     {
         "id": "7", "curso_id": "17", "local_id": "49",
         "turma_codigo": "26/CMAR-001",
-        "dias_aula": "Segunda a Sexta",
+        "dias_aula": "Quarta a Terça",
         "horario": "13h30 até 17h",
         "vagas": 30,
-        "data_inicio": "14/12/2026",
-        "encerramento": "18/12/2026",
+        "data_inicio": "06/01/2027",
+        "encerramento": "12/01/2027",
         "endereco_id": "49",
     },
 ]
