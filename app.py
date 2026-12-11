@@ -143,7 +143,7 @@ ADDRESS_OPTIONS = {
 # 26/TRNC-007  - Trancista (CAOF - CENTRO DE APOIO E ORIENTAÇÃO) — removida em 09/12/2026
 # 26/DSBR-017  - Designer de Sobrancelhas (INSTITUTO ESCOLHI AMAR) — removida em 07/12/2026
 # Turmas adicionadas em 08/12/2026:
-# 26/TRNC-008  - Trancista (ASSOCIAÇÃO BENEFICIENTE ESTRELA DA MANHÃ)
+# 26/TRNC-008  - Trancista (ASSOCIAÇÃO BENEFICIENTE ESTRELA DA MANHÃ) — removida em 11/12/2026
 # 26/INAT-011  - Inteligência Artificial (ASSOCIAÇÃO BENEFICIENTE ESTRELA DA MANHÃ)
 # 26/SOMD-012  - Social Media (ASSOCIAÇÃO BENEFICIENTE ESTRELA DA MANHÃ)
 # 26/EXTC-009  - Extensão de Cílios (CCDH CONJUNTO PALMEIRAS) — removida em 10/12/2026
@@ -158,17 +158,7 @@ ADDRESS_OPTIONS = {
 # 26/CMAR-001  - Camareiro (STOP WAY HOTEL FORTALEZA)
 TURMA_OPTIONS = [
     {
-        "id": "1", "curso_id": "9", "local_id": "42",
-        "turma_codigo": "26/TRNC-008",
-        "dias_aula": "Segunda a Sexta",
-        "horario": "13h30 até 17h30",
-        "vagas": 30,
-        "data_inicio": "25/01/2027",
-        "encerramento": "29/01/2027",
-        "endereco_id": "42",
-    },
-    {
-        "id": "2", "curso_id": "1", "local_id": "42",
+        "id": "1", "curso_id": "1", "local_id": "42",
         "turma_codigo": "26/INAT-011",
         "dias_aula": "Segunda a Sexta",
         "horario": "13h30 até 17h30",
@@ -178,7 +168,7 @@ TURMA_OPTIONS = [
         "endereco_id": "42",
     },
     {
-        "id": "3", "curso_id": "8", "local_id": "42",
+        "id": "2", "curso_id": "8", "local_id": "42",
         "turma_codigo": "26/SOMD-012",
         "dias_aula": "Segunda a Sexta",
         "horario": "13h30 até 17h30",
@@ -188,7 +178,7 @@ TURMA_OPTIONS = [
         "endereco_id": "42",
     },
     {
-        "id": "4", "curso_id": "6", "local_id": "45",
+        "id": "3", "curso_id": "6", "local_id": "45",
         "turma_codigo": "26/MNCR-014",
         "dias_aula": "Segunda a Sexta",
         "horario": "13h30 até 17h",
@@ -198,7 +188,7 @@ TURMA_OPTIONS = [
         "endereco_id": "45",
     },
     {
-        "id": "5", "curso_id": "16", "local_id": "48",
+        "id": "4", "curso_id": "16", "local_id": "48",
         "turma_codigo": "26/GRSO-001",
         "dias_aula": "Terça a Quinta",
         "horario": "09h até 16h",
@@ -208,7 +198,7 @@ TURMA_OPTIONS = [
         "endereco_id": "48",
     },
     {
-        "id": "6", "curso_id": "17", "local_id": "49",
+        "id": "5", "curso_id": "17", "local_id": "49",
         "turma_codigo": "26/CMAR-001",
         "dias_aula": "Quarta a Terça",
         "horario": "13h30 até 17h",
