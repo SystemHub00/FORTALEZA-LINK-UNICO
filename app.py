@@ -168,16 +168,6 @@ TURMA_OPTIONS = [
         "endereco_id": "42",
     },
     {
-        "id": "2", "curso_id": "8", "local_id": "42",
-        "turma_codigo": "26/SOMD-012",
-        "dias_aula": "Segunda a Sexta",
-        "horario": "13h30 até 17h30",
-        "vagas": 30,
-        "data_inicio": "11/01/2027",
-        "encerramento": "15/01/2027",
-        "endereco_id": "42",
-    },
-    {
         "id": "3", "curso_id": "16", "local_id": "48",
         "turma_codigo": "26/GRSO-001",
         "dias_aula": "Terça a Quinta",
