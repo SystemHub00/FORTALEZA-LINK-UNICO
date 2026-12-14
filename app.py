@@ -158,26 +158,6 @@ ADDRESS_OPTIONS = {
 # 26/CMAR-001  - Camareiro (STOP WAY HOTEL FORTALEZA)
 TURMA_OPTIONS = [
     {
-        "id": "1", "curso_id": "1", "local_id": "42",
-        "turma_codigo": "26/INAT-011",
-        "dias_aula": "Segunda a Sexta",
-        "horario": "13h30 até 17h30",
-        "vagas": 28,
-        "data_inicio": "18/01/2027",
-        "encerramento": "22/01/2027",
-        "endereco_id": "42",
-    },
-    {
-        "id": "3", "curso_id": "16", "local_id": "48",
-        "turma_codigo": "26/GRSO-001",
-        "dias_aula": "Terça a Quinta",
-        "horario": "09h até 16h",
-        "vagas": 30,
-        "data_inicio": "15/12/2026",
-        "encerramento": "17/12/2026",
-        "endereco_id": "48",
-    },
-    {
         "id": "4", "curso_id": "17", "local_id": "49",
         "turma_codigo": "26/CMAR-001",
         "dias_aula": "Quarta a Terça",
