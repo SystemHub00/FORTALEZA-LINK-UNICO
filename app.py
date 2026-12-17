@@ -156,9 +156,9 @@ ADDRESS_OPTIONS = {
 # 26/GRSO-001  - Gestão de Resíduos Sólidos (COLONIA DE PESCADORES Z-8 DE FORTALEZA)
 # Turmas adicionadas em 11/12/2026:
 # 26/CMAR-001  - Camareiro (STOP WAY HOTEL FORTALEZA)
-TURMA_OPTIONS = [
-    {
-]
+# Nenhuma turma aberta no momento (todas removidas em 17/12/2026).
+# Para reabrir, adicione as turmas dentro desta lista.
+TURMA_OPTIONS = []
 COMO_CONHECEU_OPCOES = ["Facebook", "Instagram", "Whatsapp", "Outros"]
 def build_course_options():
     local_by_id  = {opt["id"]: opt for opt in LOCAL_OPTIONS}
@@ -488,7 +488,7 @@ TEMPLATE_WIZARD = r"""
         {% if etapa == "inicio" %}
         <div class="wizard-panel">
             <div class="hero-grid"><div class="hero-card">
-                <span class="hero-pill">&#x1F525; INSCRI&#199;&#213;ES ABERTAS &mdash; INSCREVA-SE J&#193;</span>
+                {% if opcoes %}<span class="hero-pill">&#x1F525; INSCRI&#199;&#213;ES ABERTAS &mdash; INSCREVA-SE J&#193;</span>{% else %}<span class="hero-pill">&#128274; SEM TURMAS NO MOMENTO</span>{% endif %}
                 <h1 class="hero-title">CURSOS <span class="hero-title-accent">GRATUITOS</span> EM FORTALEZA</h1>
                 <p class="hero-subtitle">Programa de Qualifica&#231;&#227;o Profissional &bull; Prefeitura de Fortaleza</p>
                 <div class="trust-badges">
@@ -551,8 +551,8 @@ TEMPLATE_WIZARD = r"""
                 {% else %}
                 <div style="margin-top:24px;padding:28px 20px;border-radius:var(--radius);background:hsl(var(--card));box-shadow:var(--shadow-soft);text-align:center;">
                     <div style="font-size:2.5rem;margin-bottom:12px;">&#128274;</div>
-                    <h2 style="margin:0 0 8px;color:hsl(var(--primary));font-size:1.2rem;font-weight:800;">Inscri&#231;&#245;es encerradas</h2>
-                    <p style="margin:0;color:hsl(var(--muted-foreground));font-size:0.95rem;line-height:1.6;">No momento n&#227;o h&#225; turmas com inscri&#231;&#245;es abertas.<br>Fique atento &#224;s pr&#243;ximas oportunidades!</p>
+                    <h2 style="margin:0 0 8px;color:hsl(var(--primary));font-size:1.2rem;font-weight:800;">Sem turmas dispon&#237;veis at&#233; o momento</h2>
+                    <p style="margin:0;color:hsl(var(--muted-foreground));font-size:0.95rem;line-height:1.6;">Ainda n&#227;o h&#225; turmas com inscri&#231;&#245;es abertas.<br>Fique atento &#224;s pr&#243;ximas oportunidades!</p>
                 </div>
                 {% endif %}
             </div>
@@ -918,6 +918,10 @@ def inicio():
 @app.route("/inscricao", methods=["GET","POST"])
 def inscricao_unica():
     if request.method == "GET":
+        return redirect(url_for("inicio"))
+
+    # Sem turmas abertas: não aceita inscrição (nem de quem estava com a página aberta)
+    if not COURSE_OPTIONS:
         return redirect(url_for("inicio"))
 
     etapa_atual = request.form.get("etapa", "inicio")
