@@ -67,6 +67,10 @@ LOCAL_OPTIONS = [
     {"id": "47", "nome": "CRAS BARRA DO CEARÁ"},
     {"id": "48", "nome": "COLONIA DE PESCADORES Z-8 DE FORTALEZA"},
     {"id": "49", "nome": "STOP WAY HOTEL FORTALEZA"},
+    {"id": "50", "nome": "COZINHA SOLIDÁRIA DA TIA LU"},
+    {"id": "51", "nome": "INSTITUTO VIVA AGAPÊ"},
+    {"id": "52", "nome": "INSTITUTO DOANDO QUE SE RECEBE"},
+    {"id": "53", "nome": "FILHOS DA LUZ ASSOCIAÇÃO DE APOIO A CULTURA E AO ESPORTE AMADOR"},
 ]
 COURSE_CATALOG = [
     {"id": "1",  "nome": "INTELIGÊNCIA ARTIFICIAL"},
@@ -126,6 +130,10 @@ ADDRESS_OPTIONS = {
     "47": "📍Rua Cândido Castelo Branco, S/N, bairro Barra do Ceará - Fortaleza, CE - CEP.: 60331-190",
     "48": "📍Avenida César Cals, n° 130, bairro Vicente Pinzón - Fortaleza, CE - CEP.: 60181-005",
     "49": "📍Avenida Monsenhor Tabosa, n° 940, bairro Meireles - Fortaleza, CE - CEP.: 60165-068",
+    "50": "📍Rua Mozart Pinto, nº 502, bairro Monte Castelo - Fortaleza, CE - CEP.: 60325-670",
+    "51": "📍Rua Pedro Sampaio, nº 453, bairro Vila Velha - Fortaleza, CE - CEP.: 60346-285",
+    "52": "📍Rua Einstein, nº 1322 - bairro Vila Peri - Fortaleza, CE - CEP.: 60730-145",
+    "53": "📍Rua Álvaro Garrido, nº 253, bairro Barra do Ceará - Fortaleza, CE - CEP.: 60330-310",
 }
 # Turmas removidas em 26/11/2026:
 # 26/PEDI-004  - Pedicure (CRE BOM JARDIM)
@@ -156,9 +164,56 @@ ADDRESS_OPTIONS = {
 # 26/GRSO-001  - Gestão de Resíduos Sólidos (COLONIA DE PESCADORES Z-8 DE FORTALEZA)
 # Turmas adicionadas em 11/12/2026:
 # 26/CMAR-001  - Camareiro (STOP WAY HOTEL FORTALEZA)
-# Nenhuma turma aberta no momento (todas removidas em 17/12/2026).
-# Para reabrir, adicione as turmas dentro desta lista.
-TURMA_OPTIONS = []
+# Todas as turmas de 2026 foram removidas em 17/12/2026.
+# Turmas adicionadas em 21/12/2026 (30 vagas cada): as 15 turmas de janeiro/2027 abaixo.
+# Para fechar as inscrições, deixe a lista vazia: TURMA_OPTIONS = []
+TURMA_OPTIONS = [
+    {"id": "1",  "turma_codigo": "27/MNCR-001", "curso_id": "6",  "local_id": "50", "endereco_id": "50",
+     "dias_aula": "Segunda a Sexta", "horario": "13h30 até 17h",
+     "data_inicio": "11/01/2027", "encerramento": "15/01/2027"},
+    {"id": "2",  "turma_codigo": "27/MNCR-002", "curso_id": "6",  "local_id": "51", "endereco_id": "51",
+     "dias_aula": "Segunda a Sexta", "horario": "13h30 até 17h",
+     "data_inicio": "11/01/2027", "encerramento": "15/01/2027"},
+    {"id": "3",  "turma_codigo": "27/DSBR-002", "curso_id": "11", "local_id": "51", "endereco_id": "51",
+     "dias_aula": "Segunda a Sexta", "horario": "13h30 até 17h",
+     "data_inicio": "18/01/2027", "encerramento": "22/01/2027"},
+    {"id": "4",  "turma_codigo": "27/TRNC-002", "curso_id": "9",  "local_id": "52", "endereco_id": "52",
+     "dias_aula": "Segunda a Sexta", "horario": "13h30 até 17h",
+     "data_inicio": "11/01/2027", "encerramento": "15/01/2027"},
+    {"id": "5",  "turma_codigo": "27/MARK-001", "curso_id": "2",  "local_id": "53", "endereco_id": "53",
+     "dias_aula": "Segunda a Sexta", "horario": "18h30 até 21h",
+     "data_inicio": "18/01/2027", "encerramento": "22/01/2027"},
+    {"id": "6",  "turma_codigo": "27/RECP-001", "curso_id": "5",  "local_id": "30", "endereco_id": "30",
+     "dias_aula": "Terça e Quinta", "horario": "09h até 12h",
+     "data_inicio": "12/01/2027", "encerramento": "26/01/2027"},
+    {"id": "7",  "turma_codigo": "27/SOMD-002", "curso_id": "8",  "local_id": "30", "endereco_id": "30",
+     "dias_aula": "Terça e Quinta", "horario": "13h30 até 16h30",
+     "data_inicio": "12/01/2027", "encerramento": "26/01/2027"},
+    {"id": "8",  "turma_codigo": "27/EXTC-002", "curso_id": "7",  "local_id": "30", "endereco_id": "30",
+     "dias_aula": "Segunda a Sexta", "horario": "17h30 até 21h30",
+     "data_inicio": "25/01/2027", "encerramento": "29/01/2027"},
+    {"id": "9",  "turma_codigo": "27/ASLO-001", "curso_id": "13", "local_id": "29", "endereco_id": "29",
+     "dias_aula": "Terça e Quinta", "horario": "09h até 12h",
+     "data_inicio": "12/01/2027", "encerramento": "26/01/2027"},
+    {"id": "10", "turma_codigo": "27/EXTC-003", "curso_id": "7",  "local_id": "29", "endereco_id": "29",
+     "dias_aula": "Segunda a Sexta", "horario": "13h até 17h",
+     "data_inicio": "11/01/2027", "encerramento": "15/01/2027"},
+    {"id": "11", "turma_codigo": "27/DSUN-001", "curso_id": "4",  "local_id": "29", "endereco_id": "29",
+     "dias_aula": "Segunda a Sexta", "horario": "13h até 17h",
+     "data_inicio": "25/01/2027", "encerramento": "29/01/2027"},
+    {"id": "12", "turma_codigo": "27/SOMD-003", "curso_id": "8",  "local_id": "31", "endereco_id": "31",
+     "dias_aula": "Terça e Quinta", "horario": "09h até 12h",
+     "data_inicio": "12/01/2027", "encerramento": "26/01/2027"},
+    {"id": "13", "turma_codigo": "27/MARK-002", "curso_id": "2",  "local_id": "31", "endereco_id": "31",
+     "dias_aula": "Segunda e Quarta", "horario": "13h30 até 16h30",
+     "data_inicio": "11/01/2027", "encerramento": "25/01/2027"},
+    {"id": "14", "turma_codigo": "27/ASLO-002", "curso_id": "13", "local_id": "32", "endereco_id": "32",
+     "dias_aula": "Terça e Quinta", "horario": "09h até 12h",
+     "data_inicio": "12/01/2027", "encerramento": "26/01/2027"},
+    {"id": "15", "turma_codigo": "27/ADMN-001", "curso_id": "10", "local_id": "33", "endereco_id": "33",
+     "dias_aula": "Terça e Quinta", "horario": "09h até 12h",
+     "data_inicio": "12/01/2027", "encerramento": "26/01/2027"},
+]
 COMO_CONHECEU_OPCOES = ["Facebook", "Instagram", "Whatsapp", "Outros"]
 def build_course_options():
     local_by_id  = {opt["id"]: opt for opt in LOCAL_OPTIONS}
