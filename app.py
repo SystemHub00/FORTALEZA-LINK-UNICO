@@ -166,6 +166,7 @@ ADDRESS_OPTIONS = {
 # 26/CMAR-001  - Camareiro (STOP WAY HOTEL FORTALEZA)
 # Todas as turmas de 2026 foram removidas em 17/12/2026.
 # Turmas adicionadas em 21/12/2026 (30 vagas cada): as 15 turmas de janeiro/2027 abaixo.
+# Alteração em 22/12/2026: 27/ADMN-001 (SINE MUNICIPAL PANAMERICANO) passou de 09h-12h para 13h30-16h30.
 # Para fechar as inscrições, deixe a lista vazia: TURMA_OPTIONS = []
 TURMA_OPTIONS = [
     {"id": "1",  "turma_codigo": "27/MNCR-001", "curso_id": "6",  "local_id": "50", "endereco_id": "50",
@@ -211,7 +212,7 @@ TURMA_OPTIONS = [
      "dias_aula": "Terça e Quinta", "horario": "09h até 12h",
      "data_inicio": "12/01/2027", "encerramento": "26/01/2027"},
     {"id": "15", "turma_codigo": "27/ADMN-001", "curso_id": "10", "local_id": "33", "endereco_id": "33",
-     "dias_aula": "Terça e Quinta", "horario": "09h até 12h",
+     "dias_aula": "Terça e Quinta", "horario": "13h30 até 16h30",
      "data_inicio": "12/01/2027", "encerramento": "26/01/2027"},
 ]
 COMO_CONHECEU_OPCOES = ["Facebook", "Instagram", "Whatsapp", "Outros"]
