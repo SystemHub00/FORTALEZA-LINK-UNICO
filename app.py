@@ -211,9 +211,6 @@ TURMA_OPTIONS = [
     {"id": "14", "turma_codigo": "27/ASLO-002", "curso_id": "13", "local_id": "32", "endereco_id": "32",
      "dias_aula": "Terça e Quinta", "horario": "09h até 12h",
      "data_inicio": "12/01/2027", "encerramento": "26/01/2027"},
-    {"id": "15", "turma_codigo": "27/ADMN-001", "curso_id": "10", "local_id": "33", "endereco_id": "33",
-     "dias_aula": "Terça e Quinta", "horario": "13h30 até 16h30",
-     "data_inicio": "12/01/2027", "encerramento": "26/01/2027"},
 ]
 COMO_CONHECEU_OPCOES = ["Facebook", "Instagram", "Whatsapp", "Outros"]
 def build_course_options():
