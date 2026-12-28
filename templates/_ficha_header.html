@@ -1,9 +1,0 @@
-<header class="main-header">
-    <div class="header-inner">
-        {% if ficha.logo1 %}<img src="{{ url_for('logo', fid=ficha.id, n=1) }}" alt="{{ ficha.nome_projeto }}" loading="eager">{% endif %}
-        {% if ficha.logo2 %}<img src="{{ url_for('logo', fid=ficha.id, n=2) }}" alt="Logo do projeto" loading="eager">{% endif %}
-        {% if not ficha.logo1 and not ficha.logo2 %}
-        <div class="header-title"><p class="brand">{{ ficha.nome_projeto }}</p><p class="sub">Ficha de inscrição</p></div>
-        {% endif %}
-    </div>
-</header>
