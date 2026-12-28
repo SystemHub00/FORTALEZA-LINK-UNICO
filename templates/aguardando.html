@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Aguardando aprovação{% endblock %}
+{% block shell_class %}narrow{% endblock %}
+{% block content %}
+<div class="form-card entrar-card" style="text-align:center;">
+    <div style="font-size:2.6rem;">⏳</div>
+    <h2 class="page-title">Aguardando aprovação</h2>
+    <p class="page-copy">Olá, <strong>{{ u.nome.split(' ')[0] }}</strong>! Sua conta <strong>{{ u.email }}</strong> foi registrada.</p>
+    <p class="page-copy">Para entrar na Fichly, ela precisa ser aprovada pela conta principal da equipe. Assim que for liberada, é só entrar de novo com o Google.</p>
+    <div class="actions" style="justify-content:center;margin-top:18px;">
+        <a class="btn ghost" href="{{ url_for('entrar') }}">Já fui aprovado(a) — entrar de novo</a>
+    </div>
+</div>
+{% endblock %}

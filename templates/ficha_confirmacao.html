@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Inscrição confirmada | {{ ficha.nome_projeto }}</title>
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="{{ pal.hex }}">
+    {% include "_ficha_estilo.html" %}
+    {% include "_pixel.html" %}
+    {% if ficha.pixel_codigo or ficha.pixel_meta_id %}
+    <script>try{if(window.fbq)fbq('track','Lead');if(window.gtag)gtag('event','generate_lead');if(window.ttq)ttq.track('SubmitForm');}catch(e){}</script>
+    {% endif %}
+</head>
+<body class="confirm-body">
+    {% include "_ficha_header.html" %}
+    <main>
+    <div class="confirm-page">
+        <div class="confirm-card">
+            <div class="checkmark-circle"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/></svg></div>
+            <h1>Inscrição realizada! 🎉</h1>
+            <p class="confirm-lead">Sua vaga foi garantida no {{ ficha.nome_projeto }}!</p>
+            <p class="confirm-note">Em breve entraremos em contato via WhatsApp com mais informações.</p>
+            <div class="protocol-badge">
+                <span class="label">Número de protocolo</span>
+                <span class="value">{{ conf.protocolo }}</span>
+            </div>
+            <div class="review-list">
+                <div class="review-item"><strong>Nome</strong><span>{{ conf.nome }}</span></div>
+                <div class="review-item"><strong>Curso</strong><span>{{ conf.curso }}</span></div>
+                <div class="review-item"><strong>Local</strong><span>{{ conf.local }}</span></div>
+                <div class="review-item"><strong>Dias</strong><span>{{ conf.dias_aula }}</span></div>
+                <div class="review-item"><strong>Horário</strong><span>{{ conf.horario }}</span></div>
+                <div class="review-item"><strong>Período</strong><span>{{ conf.data_inicio }} a {{ conf.encerramento }}</span></div>
+                <div class="review-item"><strong>Endereço</strong><span>{{ conf.endereco_curso }}</span></div>
+            </div>
+            <div class="actions">
+                <a class="action-button secondary" href="{{ whatsapp_url }}" target="_blank" rel="noopener noreferrer">💬 Compartilhar no WhatsApp</a>
+                <a class="action-button primary" href="{{ url_for('ficha_publica', slug=ficha.slug) }}">🏠 Voltar ao Início</a>
+            </div>
+        </div>
+        {% if passos %}
+        <div class="info-card muted">
+            <h3>Próximos Passos:</h3>
+            <ol>{% for p in passos %}<li>{{ p }}</li>{% endfor %}</ol>
+        </div>
+        {% endif %}
+        <div class="fichly-footer" style="margin-top:14px;">Ficha criada com Fichly</div>
+    </div>
+    </main>
+</body>
+</html>

@@ -1,0 +1,137 @@
+{% extends "base.html" %}
+{% block title %}Importar leads — {{ pr.nome }}{% endblock %}
+{% block content %}
+<div class="painel-head">
+    <div>
+        <a href="{{ url_for('controle_leads', pid=pr.id) }}" style="font-size:0.9rem;">← Controle de leads · {{ pr.nome }}</a>
+        <h1>📥 Importar leads</h1>
+        <p>Traga leads de uma planilha Excel (.xlsx) ou CSV. Basta o cabeçalho ter os nomes das colunas. Tudo entra na aba
+            <strong>INSCRIÇÕES</strong> do projeto <strong>{{ pr.nome }}</strong>, sem limpeza, e as repetidas saem só nas <strong>FILTRADAS</strong>.</p>
+    </div>
+</div>
+
+{% if job %}
+<div class="form-card" id="imp-job" data-url="{{ url_for('importar_status', pid=pr.id, jid=job.id) }}" data-status="{{ job.status }}">
+    <div class="card-title" id="imp-titulo">
+        {% if job.status == 'pronto' %}✅ Importação concluída{% elif job.status == 'erro' %}⚠️ A importação parou{% else %}⏳ Importando…{% endif %} · {{ job.nome }}</div>
+    <div class="imp-barra"><span id="imp-barra" style="width:{{ (job.feitas * 100 / job.total) if job.total else (100 if job.status == 'pronto' else 3) }}%"></span></div>
+    <p class="sub" id="imp-progresso">{% if job.status == 'lendo' %}Lendo a planilha…{% elif job.total %}{{ job.feitas|milhar }} de {{ job.total|milhar }} linhas{% endif %}</p>
+    <div class="imp-res">
+        <div class="kpi"><div class="kpi-nome">Importadas</div><div class="kpi-valor" id="imp-rec">{{ job.recebidos|milhar }}</div></div>
+        <div class="kpi"><div class="kpi-nome">Já existiam (protocolo)</div><div class="kpi-valor" id="imp-ja">{{ job.ja_existiam|milhar }}</div></div>
+        <div class="kpi"><div class="kpi-nome">Com erro</div><div class="kpi-valor" id="imp-err">{{ job.com_erro|milhar }}</div></div>
+    </div>
+    <div class="banner error" id="imp-msg" {{ '' if job.status == 'erro' else 'hidden' }} style="margin-top:12px;">{{ job.mensagem or '' }}</div>
+    {% if job.erros %}
+    <p class="card-desc" style="margin-top:12px;">Linhas que não entraram (a contagem começa na 1ª linha depois do cabeçalho):</p>
+    <ul class="sub">{% for e in job.erros %}<li>Linha {{ e.linha }}: {{ e.erro }}</li>{% endfor %}</ul>
+    {% endif %}
+    <p class="helper" id="imp-aviso" {{ 'hidden' if job.status in ('pronto', 'erro') }}>Pode sair desta página: a importação continua sozinha no servidor.</p>
+    <div class="actions" style="justify-content:flex-start;margin-top:12px;" id="imp-acoes" {{ '' if job.status in ('pronto', 'erro') else 'hidden' }}>
+        <a class="btn" href="{{ url_for('controle_leads', pid=pr.id, aba='inscricoes') }}">Ver na aba Inscrições</a>
+        <a class="btn ghost" href="{{ url_for('importar_leads', pid=pr.id) }}">Importar outro arquivo</a>
+    </div>
+</div>
+<script>
+(function(){
+    const box = document.getElementById('imp-job');
+    if (!box || ['pronto', 'erro'].includes(box.dataset.status)) return;
+    const fmt = n => (n || 0).toLocaleString('pt-BR');
+    async function checar(){
+        try {
+            const j = await (await fetch(box.dataset.url, {headers: {'X-Requested-With': 'fetch'}})).json();
+            document.getElementById('imp-rec').textContent = fmt(j.recebidos);
+            document.getElementById('imp-ja').textContent = fmt(j.ja_existiam);
+            document.getElementById('imp-err').textContent = fmt(j.com_erro);
+            document.getElementById('imp-barra').style.width = (j.total ? Math.max(3, j.feitas * 100 / j.total) : 3) + '%';
+            document.getElementById('imp-progresso').textContent = j.status === 'lendo' ? 'Lendo a planilha…' : `${fmt(j.feitas)} de ${fmt(j.total)} linhas`;
+            if (j.status === 'pronto' || j.status === 'erro') { location.reload(); return; }
+        } catch (e) {}
+        setTimeout(checar, 2000);
+    }
+    setTimeout(checar, 1500);
+})();
+</script>
+{% endif %}
+
+{% if job and job.status in ('lendo', 'gravando') %}{# importando: só o progresso #}
+{% elif not previa %}
+<form method="post" enctype="multipart/form-data" class="form-card" id="form-envio">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="acao" value="enviar">
+    <div class="card-title"><span class="step-badge">1</span> Escolha o arquivo</div>
+    <label class="imp-drop" id="imp-drop">
+        <span class="big">📄</span>
+        <strong id="imp-nome">Clique para escolher ou arraste a planilha aqui</strong>
+        <span class="sub">Excel (.xlsx) ou CSV · até 40MB · até 200 mil linhas</span>
+        <input type="file" name="arquivo" id="arquivo" accept=".xlsx,.xlsm,.csv,.txt" required>
+    </label>
+    <div class="actions" style="justify-content:space-between;margin-top:14px;">
+        <a class="btn small ghost" href="{{ url_for('modelo_importacao', pid=pr.id) }}">⬇️ Baixar planilha modelo</a>
+        <button class="btn" type="submit">Continuar →</button>
+    </div>
+</form>
+
+<div class="form-card">
+    <div class="card-title">Colunas que a Fichly reconhece</div>
+    <p class="card-desc">Maiúsculas e acentos não importam, e nomes comuns também valem (Whatsapp, Contato, Celular, Data Envio, Carimbo de data/hora, Sexo…).
+        Na próxima etapa você confere e pode trocar a coluna de cada uma.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:6px;">
+        {% for chave, nome, _t, _e in colunas %}<span class="pill off">{{ nome }}</span>{% endfor %}
+    </div>
+    <p class="helper" style="margin-top:10px;">Dica: o CSV baixado na aba Inscrições já sai no formato certo para importar em outro projeto.</p>
+</div>
+
+{% else %}
+<form method="post" class="form-card">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <input type="hidden" name="aba" value="{{ previa.aba }}"><input type="hidden" name="linha_cab" value="{{ previa.linha_cab }}">
+    <div class="card-title"><span class="step-badge">2</span> Confira as colunas · {{ info.nome }}</div>
+    <div style="display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin-bottom:12px;">
+        {% if previa.abas|length > 1 %}
+        <label class="mini-label">Aba da planilha
+            <select onchange="location.href='{{ url_for('importar_leads', pid=pr.id) }}?aba='+encodeURIComponent(this.value)">
+                {% for a in previa.abas %}<option value="{{ a }}" {{ 'selected' if a == previa.aba }}>{{ a }}</option>{% endfor %}
+            </select></label>
+        {% endif %}
+        <span class="sub">Cabeçalho encontrado na linha <strong>{{ previa.linha_cab }}</strong> ·
+            <strong>{{ previa.reconhecidas }}</strong> de {{ previa.colunas|length }} colunas reconhecidas</span>
+    </div>
+    {% if not previa.reconhecidas %}
+    <div class="pill warn" style="margin-bottom:10px;">Nenhuma coluna bateu com os nomes da plataforma. Escolha abaixo para onde vai cada uma.</div>
+    {% endif %}
+    <div style="overflow-x:auto;">
+    <table class="imp-mapa">
+        <thead><tr><th>Coluna no arquivo</th><th>Exemplo</th><th>Vai para</th></tr></thead>
+        <tbody>
+        {% for c in previa.colunas %}
+        <tr class="{{ '' if c.chave else 'ignorada' }}">
+            <td><strong>{{ c.nome }}</strong></td>
+            <td><div class="imp-ex" title="{{ c.exemplos|join(' · ') }}">{{ c.exemplos|join(' · ') or '—' }}</div></td>
+            <td><select name="col_{{ c.idx }}" onchange="this.closest('tr').classList.toggle('ignorada', !this.value)">
+                <option value="">— não importar —</option>
+                {% for chave, nome, _t, _e in colunas %}<option value="{{ chave }}" {{ 'selected' if chave == c.chave }}>{{ nome }}</option>{% endfor %}
+            </select></td>
+        </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    </div>
+    <p class="helper" style="margin-top:10px;">Linhas sem nome, CPF, WhatsApp e e-mail são puladas. Se tiver a coluna Protocolo, quem já foi importado antes não entra de novo.</p>
+    <div class="actions" style="justify-content:space-between;margin-top:12px;">
+        <button class="btn ghost" type="submit" name="acao" value="cancelar" formnovalidate>Cancelar</button>
+        <button class="btn" type="submit" name="acao" value="confirmar" onclick="this.textContent='Importando…'">Importar leads →</button>
+    </div>
+</form>
+{% endif %}
+
+<script>
+(function(){
+    const drop = document.getElementById('imp-drop'), inp = document.getElementById('arquivo'), nome = document.getElementById('imp-nome');
+    if (!drop) return;
+    inp.addEventListener('change', () => { if (inp.files[0]) nome.textContent = inp.files[0].name; });
+    ['dragenter','dragover'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add('arrastando'); }));
+    ['dragleave','drop'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove('arrastando'); }));
+    drop.addEventListener('drop', e => { if (e.dataTransfer.files.length) { inp.files = e.dataTransfer.files; nome.textContent = inp.files[0].name; } });
+})();
+</script>
+{% endblock %}

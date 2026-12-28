@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Usuários{% endblock %}
+{% block content %}
+<div class="painel-head">
+    <div>
+        <h1>Usuários</h1>
+        <p>Só entram na Fichly as contas Google aprovadas aqui. Quem entrar com o Google pela primeira vez aparece em <strong>Aguardando aprovação</strong>.</p>
+    </div>
+</div>
+
+{% macro linha(u, acoes) %}
+<tr>
+    <td><div class="usr">{% if u.foto %}<img src="{{ u.foto }}" alt="" referrerpolicy="no-referrer">{% else %}<span class="usr-ini">{{ (u.nome or '?')[0]|upper }}</span>{% endif %}
+        <div><strong>{{ u.nome }}</strong>{% if u.admin %} <span class="pill">Conta principal</span>{% endif %}<div class="sub">{{ u.email }}</div></div></div></td>
+    <td class="sub nw">{{ u.criado_em.strftime('%d/%m/%Y') if u.criado_em }}</td>
+    <td class="sub nw">{{ u.ultimo_acesso.strftime('%d/%m/%Y %H:%M') if u.ultimo_acesso else '—' }}</td>
+    <td class="nw" style="text-align:right;">
+        {% for acao, rotulo, classe in acoes %}{% if not u.admin %}
+        <form method="post" class="inline"{% if acao in ('bloquear', 'recusar') %} onsubmit="return confirm('{{ rotulo }} {{ u.nome }}?')"{% endif %}>
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="uid" value="{{ u.id }}">
+            <button class="btn small {{ classe }}" type="submit" name="acao" value="{{ acao }}">{{ rotulo }}</button></form>
+        {% endif %}{% endfor %}
+    </td>
+</tr>
+{% endmacro %}
+
+{% for chave, titulo, vazio, acoes in [
+    ('pendente', '⏳ Aguardando aprovação', 'Nenhum pedido de acesso no momento.', [('aprovar', 'Aprovar', ''), ('recusar', 'Recusar', 'danger')]),
+    ('aprovado', '✅ Com acesso', '', [('bloquear', 'Bloquear', 'ghost')]),
+    ('bloqueado', '🚫 Bloqueados / recusados', 'Nenhuma conta bloqueada.', [('aprovar', 'Liberar acesso', 'ghost')])] %}
+<div class="form-card">
+    <div class="card-title">{{ titulo }} <span class="sub" style="font-weight:600;">({{ grupos[chave]|length }})</span></div>
+    {% if grupos[chave] %}
+    <div style="overflow-x:auto;"><table class="tabela-usuarios">
+        <thead><tr><th>Conta</th><th>Pedido em</th><th>Último acesso</th><th></th></tr></thead>
+        <tbody>{% for u in grupos[chave] %}{{ linha(u, acoes) }}{% endfor %}</tbody>
+    </table></div>
+    {% else %}<p class="sub">{{ vazio }}</p>{% endif %}
+</div>
+{% endfor %}
+{% endblock %}

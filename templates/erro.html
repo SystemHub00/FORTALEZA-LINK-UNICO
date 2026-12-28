@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}{{ titulo }}{% endblock %}
+{% block shell_class %}narrow{% endblock %}
+{% block content %}
+<div class="form-card vazio">
+    <div class="big">🧭</div>
+    <h2>{{ titulo }}</h2>
+    <p style="color:var(--muted);">{{ mensagem }}</p>
+    <a class="btn" href="javascript:history.back()">← Voltar</a>
+</div>
+{% endblock %}

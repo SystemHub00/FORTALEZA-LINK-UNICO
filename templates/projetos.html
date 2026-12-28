@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Escolha o projeto{% endblock %}
+{% block content %}
+<div class="painel-head" style="justify-content:center;text-align:center;">
+    <div>
+        <h1>Olá, {{ g.user.nome.split()[0] }} 👋</h1>
+        <p>Qual projeto você quer acessar?</p>
+    </div>
+</div>
+
+<div class="projetos-grid">
+    {% for pr in projetos %}
+    <a class="projeto-card" href="{{ url_for('projeto_home', pid=pr.id) }}">
+        <span class="projeto-inicial">{{ pr.nome[:1] }}</span>
+        <span class="projeto-nome">{{ pr.nome }}</span>
+        <span class="projeto-meta">📝 {{ n_fichas.get(pr.id, 0) }} ficha{{ 's' if n_fichas.get(pr.id, 0) != 1 }} · 👥 {{ n_leads.get(pr.id, 0) }} lead{{ 's' if n_leads.get(pr.id, 0) != 1 }}</span>
+        {% if n_pend.get(pr.id) %}<span class="pill warn">{{ n_pend[pr.id] }} ficha{{ 's' if n_pend[pr.id] != 1 }} para aprovar</span>{% endif %}
+        <span class="projeto-entrar">Acessar →</span>
+    </a>
+    {% endfor %}
+    <form class="projeto-card novo" method="post" action="{{ url_for('novo_projeto') }}"
+          onsubmit="return confirm('Adicionar o projeto ' + this.nome.value.toUpperCase() + '? Projetos não podem ser excluídos depois.');">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <span class="projeto-inicial">+</span>
+        <span class="projeto-nome">Novo projeto</span>
+        <input type="text" name="nome" maxlength="80" placeholder="Nome do projeto" required>
+        <button class="btn small" type="submit">Adicionar</button>
+        <span class="projeto-meta">Projetos podem ser adicionados, mas não excluídos.</span>
+    </form>
+</div>
+
+{% if sem_projeto %}
+<div class="form-card">
+    <div class="card-title">📂 Fichas sem projeto</div>
+    <p class="card-desc">Essas fichas foram criadas antes da divisão por projetos. Abra cada uma em “Editar” e escolha o projeto.</p>
+    <div class="actions" style="justify-content:flex-start;">
+        {% for f in sem_projeto %}
+        <a class="btn small ghost" href="{{ url_for('editar_ficha', fid=f.id) }}">✏️ {{ f.nome_projeto }}</a>
+        {% endfor %}
+    </div>
+</div>
+{% endif %}
+{% endblock %}
