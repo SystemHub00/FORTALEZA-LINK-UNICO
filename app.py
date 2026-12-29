@@ -167,6 +167,14 @@ ADDRESS_OPTIONS = {
 # Todas as turmas de 2026 foram removidas em 17/12/2026.
 # Turmas adicionadas em 21/12/2026 (30 vagas cada): as 15 turmas de janeiro/2027 abaixo.
 # Alteração em 22/12/2026: 27/ADMN-001 (SINE MUNICIPAL PANAMERICANO) passou de 09h-12h para 13h30-16h30.
+# Turmas removidas em 29/12/2026:
+# 27/ADMN-001  - Auxiliar Administrativo (SINE MUNICIPAL PANAMERICANO)
+# 27/DSUN-001  - Designer de Unhas (SINE MUNICIPAL PARQUELÂNDIA)
+# 27/EXTC-002  - Extensão de Cílios (SINE MUNICIPAL ALDEOTA)
+# 27/RECP-001  - Recepcionista (SINE MUNICIPAL ALDEOTA)
+# 27/MARK-002  - Marketing Digital (SINE MUNICIPAL SIQUEIRA)
+# 27/EXTC-003  - Extensão de Cílios (SINE MUNICIPAL PARQUELÂNDIA)
+# 27/DSBR-002  - Designer de Sobrancelhas (INSTITUTO VIVA AGAPÊ)
 # Para fechar as inscrições, deixe a lista vazia: TURMA_OPTIONS = []
 TURMA_OPTIONS = [
     {"id": "1",  "turma_codigo": "27/MNCR-001", "curso_id": "6",  "local_id": "50", "endereco_id": "50",
@@ -175,44 +183,23 @@ TURMA_OPTIONS = [
     {"id": "2",  "turma_codigo": "27/MNCR-002", "curso_id": "6",  "local_id": "51", "endereco_id": "51",
      "dias_aula": "Segunda a Sexta", "horario": "13h30 até 17h",
      "data_inicio": "11/01/2027", "encerramento": "15/01/2027"},
-    {"id": "3",  "turma_codigo": "27/DSBR-002", "curso_id": "11", "local_id": "51", "endereco_id": "51",
-     "dias_aula": "Segunda a Sexta", "horario": "13h30 até 17h",
-     "data_inicio": "18/01/2027", "encerramento": "22/01/2027"},
     {"id": "4",  "turma_codigo": "27/TRNC-002", "curso_id": "9",  "local_id": "52", "endereco_id": "52",
      "dias_aula": "Segunda a Sexta", "horario": "13h30 até 17h",
      "data_inicio": "11/01/2027", "encerramento": "15/01/2027"},
     {"id": "5",  "turma_codigo": "27/MARK-001", "curso_id": "2",  "local_id": "53", "endereco_id": "53",
      "dias_aula": "Segunda a Sexta", "horario": "18h30 até 21h",
      "data_inicio": "18/01/2027", "encerramento": "22/01/2027"},
-    {"id": "6",  "turma_codigo": "27/RECP-001", "curso_id": "5",  "local_id": "30", "endereco_id": "30",
-     "dias_aula": "Terça e Quinta", "horario": "09h até 12h",
-     "data_inicio": "12/01/2027", "encerramento": "26/01/2027"},
     {"id": "7",  "turma_codigo": "27/SOMD-002", "curso_id": "8",  "local_id": "30", "endereco_id": "30",
      "dias_aula": "Terça e Quinta", "horario": "13h30 até 16h30",
      "data_inicio": "12/01/2027", "encerramento": "26/01/2027"},
-    {"id": "8",  "turma_codigo": "27/EXTC-002", "curso_id": "7",  "local_id": "30", "endereco_id": "30",
-     "dias_aula": "Segunda a Sexta", "horario": "17h30 até 21h30",
-     "data_inicio": "25/01/2027", "encerramento": "29/01/2027"},
     {"id": "9",  "turma_codigo": "27/ASLO-001", "curso_id": "13", "local_id": "29", "endereco_id": "29",
      "dias_aula": "Terça e Quinta", "horario": "09h até 12h",
      "data_inicio": "12/01/2027", "encerramento": "26/01/2027"},
-    {"id": "10", "turma_codigo": "27/EXTC-003", "curso_id": "7",  "local_id": "29", "endereco_id": "29",
-     "dias_aula": "Segunda a Sexta", "horario": "13h até 17h",
-     "data_inicio": "11/01/2027", "encerramento": "15/01/2027"},
-    {"id": "11", "turma_codigo": "27/DSUN-001", "curso_id": "4",  "local_id": "29", "endereco_id": "29",
-     "dias_aula": "Segunda a Sexta", "horario": "13h até 17h",
-     "data_inicio": "25/01/2027", "encerramento": "29/01/2027"},
     {"id": "12", "turma_codigo": "27/SOMD-003", "curso_id": "8",  "local_id": "31", "endereco_id": "31",
      "dias_aula": "Terça e Quinta", "horario": "09h até 12h",
      "data_inicio": "12/01/2027", "encerramento": "26/01/2027"},
-    {"id": "13", "turma_codigo": "27/MARK-002", "curso_id": "2",  "local_id": "31", "endereco_id": "31",
-     "dias_aula": "Segunda e Quarta", "horario": "13h30 até 16h30",
-     "data_inicio": "11/01/2027", "encerramento": "25/01/2027"},
     {"id": "14", "turma_codigo": "27/ASLO-002", "curso_id": "13", "local_id": "32", "endereco_id": "32",
      "dias_aula": "Terça e Quinta", "horario": "09h até 12h",
-     "data_inicio": "12/01/2027", "encerramento": "26/01/2027"},
-    {"id": "15", "turma_codigo": "27/ADMN-001", "curso_id": "10", "local_id": "33", "endereco_id": "33",
-     "dias_aula": "Terça e Quinta", "horario": "13h30 até 16h30",
      "data_inicio": "12/01/2027", "encerramento": "26/01/2027"},
 ]
 COMO_CONHECEU_OPCOES = ["Facebook", "Instagram", "Whatsapp", "Outros"]
