@@ -175,6 +175,9 @@ ADDRESS_OPTIONS = {
 # 27/MARK-002  - Marketing Digital (SINE MUNICIPAL SIQUEIRA)
 # 27/EXTC-003  - Extensão de Cílios (SINE MUNICIPAL PARQUELÂNDIA)
 # 27/DSBR-002  - Designer de Sobrancelhas (INSTITUTO VIVA AGAPÊ)
+# Turmas removidas em 30/12/2026:
+# 27/SOMD-002  - Social Media (SINE MUNICIPAL ALDEOTA)
+# 27/SOMD-003  - Social Media (SINE MUNICIPAL SIQUEIRA)
 # Para fechar as inscrições, deixe a lista vazia: TURMA_OPTIONS = []
 TURMA_OPTIONS = [
     {"id": "1",  "turma_codigo": "27/MNCR-001", "curso_id": "6",  "local_id": "50", "endereco_id": "50",
@@ -189,13 +192,7 @@ TURMA_OPTIONS = [
     {"id": "5",  "turma_codigo": "27/MARK-001", "curso_id": "2",  "local_id": "53", "endereco_id": "53",
      "dias_aula": "Segunda a Sexta", "horario": "18h30 até 21h",
      "data_inicio": "18/01/2027", "encerramento": "22/01/2027"},
-    {"id": "7",  "turma_codigo": "27/SOMD-002", "curso_id": "8",  "local_id": "30", "endereco_id": "30",
-     "dias_aula": "Terça e Quinta", "horario": "13h30 até 16h30",
-     "data_inicio": "12/01/2027", "encerramento": "26/01/2027"},
     {"id": "9",  "turma_codigo": "27/ASLO-001", "curso_id": "13", "local_id": "29", "endereco_id": "29",
-     "dias_aula": "Terça e Quinta", "horario": "09h até 12h",
-     "data_inicio": "12/01/2027", "encerramento": "26/01/2027"},
-    {"id": "12", "turma_codigo": "27/SOMD-003", "curso_id": "8",  "local_id": "31", "endereco_id": "31",
      "dias_aula": "Terça e Quinta", "horario": "09h até 12h",
      "data_inicio": "12/01/2027", "encerramento": "26/01/2027"},
     {"id": "14", "turma_codigo": "27/ASLO-002", "curso_id": "13", "local_id": "32", "endereco_id": "32",
